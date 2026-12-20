@@ -28,6 +28,7 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
+      min-width: 360px;
     }
     .container {
       max-width: 1040px;
@@ -55,6 +56,21 @@
       padding: 18px;
       margin-bottom: 18px;
     }
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+    .progress-bar > span {
+      display: block;
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width .25s ease;
+    }
     .catalog-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -71,7 +87,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 110px;
+      min-height: 120px;
     }
     .section-card:hover {
       transform: translateY(-2px);
@@ -119,6 +135,11 @@
       color: var(--accent-dark);
     }
     .btn-primary:hover:not(:disabled) { background: #d7efd9; }
+    .btn-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
     .btn-danger {
       color: var(--danger);
       border-color: #fecaca;
@@ -132,7 +153,7 @@
     }
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
       gap: 10px;
       margin: 14px 0;
     }
@@ -150,6 +171,7 @@
       font-size: 18px;
       font-weight: 700;
       margin-top: 2px;
+      font-variant-numeric: tabular-nums;
     }
     .theory h4 {
       color: var(--accent);
@@ -158,7 +180,6 @@
     }
     .theory h4:first-child { margin-top: 0; }
     .theory p { margin: 0 0 10px; }
-    .theory ul { margin: 0 0 10px 18px; padding: 0; }
     .theory table {
       width: 100%;
       border-collapse: collapse;
@@ -171,6 +192,16 @@
       text-align: left;
     }
     .theory th { background: #f3f4f6; }
+    .svg-scheme {
+      width: 100%;
+      max-width: 640px;
+      height: auto;
+      display: block;
+      margin: 10px 0 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fafcfa;
+    }
     .question {
       border-top: 1px solid var(--border);
       padding: 14px 0;
@@ -225,6 +256,39 @@
       white-space: pre-line;
     }
     .ref-answer.show { display: block; }
+
+    /* Модальное окно отчёта */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+    .modal {
+      background: #fff;
+      border-radius: var(--radius);
+      max-width: 560px;
+      width: 100%;
+      padding: 18px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+    .modal h3 { margin: 0 0 8px; color: var(--accent); }
+    .modal pre {
+      background: #f6f8f6;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 13px;
+      white-space: pre-wrap;
+      margin: 10px 0 14px;
+      max-height: 280px;
+      overflow: auto;
+    }
+
     .toast {
       position: fixed;
       bottom: 18px;
@@ -238,7 +302,7 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity .2s;
-      z-index: 999;
+      z-index: 1100;
     }
     .toast.show { opacity: 1; }
     .hidden { display: none !important; }
@@ -247,6 +311,12 @@
       color: var(--muted);
       font-size: 12px;
       margin-top: 30px;
+    }
+
+    @media print {
+      .btn, .toast, .modal-backdrop, #catalog-view .row button { display: none !important; }
+      body { background: #fff; }
+      .card, .section-card { box-shadow: none; break-inside: avoid; }
     }
     @media (max-width: 480px) {
       .card { padding: 14px; }
@@ -267,13 +337,20 @@
       <div class="row" style="justify-content: space-between;">
         <div>
           <strong>Общий прогресс</strong>
-          <div class="subtitle" id="overall-summary">Пройдено 0 из 70 вопросов</div>
+          <div class="subtitle" id="overall-summary">Верных ответов в части 1: 0 из 70</div>
         </div>
         <div class="row">
-          <button class="btn btn-primary" type="button" onclick="sendReport()">Отправить отчёт</button>
+          <button class="btn btn-primary" type="button" onclick="openReportModal()">Отчёт</button>
+          <button class="btn" type="button" onclick="exportProgress()">Экспорт JSON</button>
+          <label class="btn" style="margin:0;">
+            Импорт JSON
+            <input type="file" id="import-file" accept=".json,application/json" style="display:none;" onchange="importProgress(event)">
+          </label>
+          <button class="btn" type="button" onclick="window.print()">Печать</button>
           <button class="btn btn-danger" type="button" onclick="resetAll()">Сбросить всё</button>
         </div>
       </div>
+      <div class="progress-bar"><span id="overall-bar"></span></div>
     </div>
     <div class="catalog-grid" id="catalog-grid"></div>
   </main>
@@ -283,7 +360,10 @@
     <div class="card">
       <div class="row" style="justify-content: space-between;">
         <button class="btn" type="button" onclick="showCatalog()">← Назад к каталогу</button>
-        <button class="btn btn-primary" type="button" onclick="sendReport(currentSectionId)">Отправить результат</button>
+        <div class="row">
+          <button class="btn" type="button" onclick="window.print()">Печать</button>
+          <button class="btn btn-primary" type="button" onclick="openReportModal(currentSectionId)">Отчёт по разделу</button>
+        </div>
       </div>
       <h2 id="sec-title" style="margin: 14px 0 4px;"></h2>
       <div class="subtitle" id="sec-desc"></div>
@@ -294,12 +374,12 @@
           <div class="value" id="stat-part1">0 / 10</div>
         </div>
         <div class="stat-box">
-          <div class="label">Проверено вопросов</div>
-          <div class="value" id="stat-checked">0 / 10</div>
-        </div>
-        <div class="stat-box">
           <div class="label">Таймер (25 мин)</div>
           <div class="value" id="stat-timer">25:00</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">Затрачено времени</div>
+          <div class="value" id="stat-spent">00:00</div>
         </div>
         <div class="stat-box">
           <div class="label">Часть 2</div>
@@ -322,7 +402,10 @@
     <div class="card">
       <div class="row" style="justify-content: space-between; margin-bottom: 10px;">
         <h3 style="margin:0; color:var(--accent);">Часть 1 — задания с выбором ответа</h3>
-        <button class="btn btn-primary" type="button" id="check-all-btn" onclick="checkAllPart1()">Проверить все ответы</button>
+        <div class="row">
+          <button class="btn" type="button" id="mistakes-btn" onclick="toggleMistakesFilter()">Работа над ошибками</button>
+          <button class="btn btn-primary" type="button" id="check-all-btn" onclick="checkAllPart1()">Проверить все ответы</button>
+        </div>
       </div>
       <div id="part1-box"></div>
     </div>
@@ -335,6 +418,19 @@
   </main>
 
   <footer>Учебный проект</footer>
+</div>
+
+<!-- Модальное окно отчёта -->
+<div class="modal-backdrop hidden" id="report-modal" role="dialog" aria-modal="true" aria-labelledby="report-title">
+  <div class="modal">
+    <h3 id="report-title">Текстовый отчёт</h3>
+    <pre id="report-text"></pre>
+    <div class="row" style="justify-content: flex-end;">
+      <button class="btn" type="button" onclick="copyReportOnly()">Копировать</button>
+      <a class="btn btn-primary" id="mailto-link" href="#">Открыть почту</a>
+      <button class="btn btn-danger" type="button" onclick="closeReportModal()">Закрыть</button>
+    </div>
+  </div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -351,9 +447,9 @@ const SECTIONS = [
     desc: "Клетка и ткани растений, органы, систематика",
     theory: `
       <h4>Растительная клетка и ткани</h4>
-      <p>Клеточная стенка из целлюлозы, крупная центральная вакуоля, пластиды (хлоропласты, хромопласты, лейкопласты). Ткани: образовательная (меристема), покровная, основная (фотосинтезирующая, запасающая), проводящая (ксилема и флоэма), механическая.</p>
+      <p>Клеточная стенка из целлюлозы, крупная центральная вакуоля, пластиды (хлоропласты, хромопласты, лейкопласты). Ткани: образовательная (меристема), покровная, основная, проводящая (ксилема и флоэма), механическая.</p>
       <h4>Вегетативные органы</h4>
-      <p>Корень: зоны — деления, роста, всасывания (корневые волоски), проведения. Побег: стебель, лист, почки. Лист: жилкование, устьица, фотосинтез и транспирация.</p>
+      <p>Корень: зоны деления, роста, всасывания (корневые волоски), проведения. Побег: стебель, лист, почки. Лист: жилкование, устьица, фотосинтез и транспирация.</p>
       <h4>Систематика растений</h4>
       <table>
         <tr><th>Отдел</th><th>Ключевые признаки</th></tr>
@@ -361,7 +457,7 @@ const SECTIONS = [
         <tr><td>Мхи</td><td>Нет корней (ризоиды), в цикле преобладает гаметофит, спорофит — коробочка</td></tr>
         <tr><td>Папоротники</td><td>Корни, корневище, листья-вайи, преобладает спорофит</td></tr>
         <tr><td>Голосеменные</td><td>Семена на чешуях шишек, нет плода и цветка, чаще хвоя</td></tr>
-        <tr><td>Покрытосеменные</td><td>Цветок, плод с семенами; классы Однодольные (1 семядоля, мочковатая корневая, параллельное жилкование) и Двудольные (2 семядоли, стержневая, сетчатое)</td></tr>
+        <tr><td>Покрытосеменные</td><td>Цветок, плод с семенами; Однодольные (1 семядоля, мочковатая, параллельное) и Двудольные (2 семядоли, стержневая, сетчатое)</td></tr>
       </table>
     `,
     part1: [
@@ -387,12 +483,11 @@ const SECTIONS = [
     desc: "Беспозвоночные и хордовые, сравнительная анатомия",
     theory: `
       <h4>Простейшие и беспозвоночные</h4>
-      <p>Простейшие — одноклеточные эукариоты (амеба, инфузория-туфелька, эвглена зелёная). Кишечнополостные — двуслойные, радиальная симметрия, стрекательные клетки, чередование полового и бесполого размножения.</p>
-      <p>Плоские черви — трёхслойные, двусторонняя симметрия, нет полости тела (паренхима). Круглые черви — первичная полость тела, раздельнополые. Кольчатые черви — вторичная полость, сегментация, замкнутая кровеносная система.</p>
+      <p>Простейшие — одноклеточные эукариоты. Кишечнополостные — двуслойные, радиальная симметрия, стрекательные клетки. Плоские черви — паренхима, нет полости тела. Круглые — первичная полость. Кольчатые — вторичная полость, сегментация, замкнутая кровеносная система.</p>
       <h4>Членистоногие и моллюски</h4>
-      <p>Членистоногие: хитиновый покров, членистые конечности. Насекомые — 3 пары ног, трахейное дыхание, крылья. Моллюски: мантия, раковина (или редуцирована), незамкнутая кровеносная система (кроме головоногих).</p>
+      <p>Членистоногие: хитиновый покров, членистые конечности; у насекомых 3 пары ног и трахейное дыхание. Моллюски: мантия, раковина, незамкнутая кровеносная система (кроме головоногих).</p>
       <h4>Хордовые</h4>
-      <p>Признаки хордовых: хорда, нервная трубка, жаберные щели, хвостовой плавник. Классы позвоночных: рыбы (двухкамерное сердце), земноводные (трёхкамерное без перегородки), пресмыкающиеся (трёхкамерное с неполной перегородкой), птицы и млекопитающие (четырёхкамерное, теплокровность).</p>
+      <p>Признаки: хорда, нервная трубка, жаберные щели. Сердце: рыбы — 2 камеры, земноводные — 3, пресмыкающиеся — 3 с неполной перегородкой, птицы и млекопитающие — 4 камеры (теплокровность).</p>
     `,
     part1: [
       { q: "Какое животное относится к простейшим?", options: ["Гидра", "Инфузория-туфелька", "Планария", "Дождевой червь"], correct: 1, exp: "Инфузория-туфелька — одноклеточное простейшее." },
@@ -417,11 +512,11 @@ const SECTIONS = [
     desc: "Ткани, системы органов, физиология, иммунитет",
     theory: `
       <h4>Ткани и опорно-двигательная система</h4>
-      <p>Ткани: эпителиальная (покровы, железы), соединительная (кровь, кость, хрящ), мышечная (гладкая, поперечнополосатая, сердечная), нервная. Скелет: осевой (череп, позвоночник, грудная клетка) и добавочный (конечности). Мышцы: сгибатели и разгибатели.</p>
+      <p>Ткани: эпителиальная, соединительная, мышечная, нервная. Скелет: осевой и добавочный.</p>
       <h4>Кровообращение и дыхание</h4>
-      <p>Сердце: 4 камеры, два круга кровообращения. Кровь: плазма, эритроциты (гемоглобин, O2), лейкоциты (иммунитет), тромбоциты (свёртывание). Дыхательная система: носовая полость, гортань, трахея, бронхи, лёгкие; газообмен в альвеолах.</p>
-      <h4>Пищеварение, выделение, нервная и эндокринная системы</h4>
-      <p>Ферменты отделов ЖКТ: рот (амилаза), желудок (пепсин), двенадцатиперстная кишка (желчь, панкреатический сок). Нефрон — структурная единица почки. Нервная система: центральная (головной, спинной мозг) и периферическая; рефлекс — ответ на раздражитель. Железы: гипофиз, щитовидная, поджелудочная, надпочечники.</p>
+      <p>Сердце: 4 камеры, два круга кровообращения. Кровь: плазма, эритроциты, лейкоциты, тромбоциты. Газообмен идёт в альвеолах лёгких.</p>
+      <h4>Пищеварение, выделение, регуляция</h4>
+      <p>Нефрон — единица почки. Рефлекторная дуга: рецептор → чувствительный нейрон → ЦНС → двигательный нейрон → рабочий орган.</p>
     `,
     part1: [
       { q: "Какой тип ткани образует железы внутренней секреции?", options: ["Соединительная", "Эпителиальная", "Мышечная", "Нервная"], correct: 1, exp: "Железы образованы эпителиальной тканью." },
@@ -445,12 +540,20 @@ const SECTIONS = [
     title: "Генетика",
     desc: "Законы Менделя, скрещивание, изменчивость",
     theory: `
-      <h4>Законы Менделя</h4>
-      <p>Первый закон (единообразия гибридов F1): при скрещивании гомозигот по альтернативным признакам всё потомство F1 единообразно по фенотипу. Второй закон (расщепления): у гибридов F1 при самоопылении в F2 расщепление 3:1 по фенотипу и 1:2:1 по генотипу при полном доминировании.</p>
-      <h4>Моно- и дигибридное скрещивание</h4>
-      <p>Анализирующее скрещивание проводят с рецессивной гомозиготой (aa) для выявления генотипа особи с доминантным фенотипом. Третий закон (независимого наследования): при дигибридном скрещивании гомозигот расщепление в F2 9:3:3:1, если гены в разных хромосомах.</p>
+      <h4>Законы Менделя и скрещивание</h4>
+      <p>Моногибридное скрещивание гетерозигот (Aa × Aa) при полном доминировании даёт 3:1 по фенотипу и 1:2:1 по генотипу. Анализирующее скрещивание (Aa × aa) выявляет генотип доминантной особи (1:1). Дигибридное (AaBb × AaBb) при независимом наследовании даёт 9:3:3:1.</p>
+      <svg class="svg-scheme" viewBox="0 0 640 120" role="img" aria-label="Схема моногибридного скрещивания">
+        <rect x="12" y="20" width="160" height="80" rx="10" fill="#e8f5e9" stroke="#2e7d32"/>
+        <text x="92" y="54" text-anchor="middle" font-size="14" font-weight="700" fill="#1b5e20">P: Aa × Aa</text>
+        <text x="92" y="78" text-anchor="middle" font-size="12" fill="#374151">Гаметы: A, a</text>
+        <line x1="172" y1="60" x2="232" y2="60" stroke="#2e7d32" stroke-width="2.5"/>
+        <polygon points="232,54 246,60 232,66" fill="#2e7d32"/>
+        <rect x="246" y="20" width="380" height="80" rx="10" fill="#ffffff" stroke="#2e7d32"/>
+        <text x="436" y="52" text-anchor="middle" font-size="14" font-weight="700" fill="#1b5e20">F2: фенотип 3 : 1 (A_ и aa)</text>
+        <text x="436" y="78" text-anchor="middle" font-size="12" fill="#374151">генотип 1 AA : 2 Aa : 1 aa</text>
+      </svg>
       <h4>Сцепленное наследование и изменчивость</h4>
-      <p>Гены в одной хромосоме наследуются сцепленно (закон Моргана); кроссинговер нарушает сцепление. Изменчивость: модификационная (ненаследственная, норма реакции), мутационная (генные, хромосомные, геномные — полиплоидия).</p>
+      <p>Гены в одной хромосоме наследуются сцепленно (закон Моргана); кроссинговер нарушает сцепление. Модификационная изменчивость ненаследственна (норма реакции), мутационная затрагивает ДНК/хромосомы/кариотип.</p>
     `,
     part1: [
       { q: "Расщепление по фенотипу 3:1 во втором поколении характерно для:", options: ["Анализирующего скрещивания", "Моногибридного скрещивания гетерозигот", "Дигибридного скрещивания", "Сцепленного наследования"], correct: 1, exp: "При скрещивании гетерозигот Aa × Aa получаем 3A_:1aa." },
@@ -474,12 +577,10 @@ const SECTIONS = [
     title: "Эволюция",
     desc: "Доказательства, СТЭ, отбор, антропогенез",
     theory: `
-      <h4>Доказательства эволюции</h4>
-      <p>Палеонтологические (ископаемые формы, филогенетические ряды), сравнительно-анатомические (гомологичные и аналогичные органы, рудименты, атавизмы), эмбриологические (зародышевое сходство), биогеографические.</p>
-      <h4>Синтетическая теория эволюции</h4>
-      <p>Элементарная единица эволюции — популяция. Элементарный материал — мутации. Движущие силы: борьба за существование, естественный отбор, изоляция, дрейф генов. Формы отбора: движущий, стабилизирующий, дизруптивный.</p>
-      <h4>Микро- и макроэволюция, направления</h4>
-      <p>Микроэволюция — до образования вида; макроэволюция — надвидовая. Направления: ароморфоз (крупные прогрессивные изменения), идиоадаптация (приспособления без смены уровня), общая дегенерация (упрощение). Антропогенез: австралопитеки → Homo habilis → Homo erectus → неандерталец → кроманьонец.</p>
+      <h4>Доказательства и СТЭ</h4>
+      <p>Элементарная единица — популяция. Формы отбора: движущий, стабилизирующий, дизруптивный. Гомологичные органы — общее происхождение, аналогичные — конвергенция.</p>
+      <h4>Направления эволюции и антропогенез</h4>
+      <p>Ароморфоз, идиоадаптация, общая дегенерация. В антропогенезе на ранних этапах доминировали биологические факторы, позднее — социальные.</p>
     `,
     part1: [
       { q: "Элементарная единица эволюции:", options: ["Особь", "Популяция", "Вид", "Биоценоз"], correct: 1, exp: "Эволюционные изменения происходят на уровне популяции." },
@@ -503,12 +604,18 @@ const SECTIONS = [
     title: "Экология",
     desc: "Факторы среды, экосистемы, цепи питания, биосфера",
     theory: `
-      <h4>Экологические факторы и среды жизни</h4>
-      <p>Абиотические (свет, температура, влажность, химический состав), биотические (влияние других организмов), антропогенные. Закон оптимума: каждый фактор имеет зону оптимума и пределы выносливости. Среды жизни: водная, наземно-воздушная, почвенная, организменная.</p>
-      <h4>Экосистемы и цепи питания</h4>
-      <p>Продуценты — автотрофы (растения), консументы — гетеротрофы (травоядные, хищники), редуценты — разрушители (бактерии, грибы). Цепи питания: пастбищные и детритные. Правило 10%: на следующий трофический уровень переходит около 10% энергии.</p>
-      <h4>Биосфера и антропогенное воздействие</h4>
-      <p>Биосфера — оболочка Земли, населённая живыми организмами (Вернадский). Границы: от озонового слоя до глубоких слоёв литосферы. Антропогенные факторы: загрязнение, вырубка, парниковый эффект, снижение биоразнообразия. Охрана природы: заповедники, заказники, Красная книга.</p>
+      <h4>Экосистемы и правило 10%</h4>
+      <p>Продуценты создают органику, консументы потребляют, редуценты разлагают до минеральных веществ. На следующий трофический уровень переходит около 10% энергии.</p>
+      <svg class="svg-scheme" viewBox="0 0 640 86" role="img" aria-label="Схема переноса энергии по цепи питания">
+        <rect x="12" y="18" width="130" height="50" rx="8" fill="#e8f5e9" stroke="#2e7d32"/>
+        <text x="77" y="48" text-anchor="middle" font-size="12" font-weight="700">Продуценты</text>
+        <text x="200" y="48" text-anchor="middle" font-size="12" fill="#2e7d32">→ 10% →</text>
+        <rect x="255" y="18" width="135" height="50" rx="8" fill="#ffffff" stroke="#2e7d32"/>
+        <text x="322" y="48" text-anchor="middle" font-size="12" font-weight="700">Консументы I</text>
+        <text x="435" y="48" text-anchor="middle" font-size="12" fill="#2e7d32">→ 10% →</text>
+        <rect x="485" y="18" width="143" height="50" rx="8" fill="#ffffff" stroke="#2e7d32"/>
+        <text x="556" y="48" text-anchor="middle" font-size="12" font-weight="700">Консументы II</text>
+      </svg>
     `,
     part1: [
       { q: "К абиотическим факторам относится:", options: ["Паразитизм", "Температура", "Вырубка лесов", "Конкуренция"], correct: 1, exp: "Температура — фактор неживой природы." },
@@ -532,15 +639,13 @@ const SECTIONS = [
     title: "Общая биология",
     desc: "Цитология, метаболизм, деление клетки, молекулярная биология",
     theory: `
-      <h4>Химический состав и органоиды клетки</h4>
-      <p>Биополимеры: белки (аминокислоты), нуклеиновые кислоты (нуклеотиды: ДНК — А, Т, Г, Ц; РНК — А, У, Г, Ц), полисахариды. Эукариоты имеют ядро и мембранные органоиды: ЭПС, аппарат Гольджи, лизосомы, митохондрии (АТФ), хлоропласты; прокариоты — кольцевую ДНК и рибосомы.</p>
-      <h4>Обмен веществ и энергии</h4>
-      <p>Ассимиляция (пластический обмен, фотосинтез, трансляция) идёт с затратой энергии; диссимиляция (энергетический обмен: гликолиз, цикл Кребса, окислительное фосфорилирование) — с синтезом АТФ.</p>
-      <h4>Деление клетки и матричные процессы</h4>
-      <p>Митоз сохраняет число хромосом (2n → 2n). Мейоз — два деления с редукцией (2n → n) и кроссинговером. Репликация (ДНК → ДНК), транскрипция (ДНК → иРНК), трансляция (иРНК → белок на рибосомах).</p>
+      <h4>Клетка и обмен веществ</h4>
+      <p>Ассимиляция (фотосинтез, трансляция) требует энергии; диссимиляция (гликолиз, цикл Кребса, окислительное фосфорилирование) синтезирует АТФ.</p>
+      <h4>Деление и матричные процессы</h4>
+      <p>Митоз сохраняет набор (2n → 2n), мейоз редуцирует (2n → n) и даёт комбинативную изменчивость. Репликация (ДНК → ДНК), транскрипция (ДНК → иРНК), трансляция (иРНК → белок).</p>
     `,
     part1: [
-      { q: "Какой азотистое основание входит в состав РНК, но отсутствует в ДНК?", options: ["Аденин", "Гуанин", "Урацил", "Цитозин"], correct: 2, exp: "В РНК вместо тимина (Т) содержится урацил (У)." },
+      { q: "Какое азотистое основание входит в состав РНК, но отсутствует в ДНК?", options: ["Аденин", "Гуанин", "Урацил", "Цитозин"], correct: 2, exp: "В РНК вместо тимина (Т) содержится урацил (У)." },
       { q: "Где происходит световая фаза фотосинтеза?", options: ["В строме хлоропласта", "На мембранах тилакоидов (гранах)", "В матриксе митохондрии", "В цитоплазме"], correct: 1, exp: "Световая фаза идёт на тилакоидных мембранах с выделением O2 и синтезом АТФ/НАДФ·H." },
       { q: "Конечный продукт бескислородного этапа энергетического обмена (гликолиза):", options: ["Углекислый газ и вода", "Пировиноградная кислота (молочная кислота) и 2 АТФ", "Глюкоза", "Крахмал"], correct: 1, exp: "В цитоплазме из глюкозы образуются 2 молекулы ПВК и 2 АТФ." },
       { q: "Какой органоид осуществляет упаковку и модификацию белков?", options: ["Лизосома", "Аппарат Гольджи", "Центросома", "Вакуоль"], correct: 1, exp: "Аппарат Гольджи сортирует, модифицирует и упаковывает вещества в пузырьки." },
@@ -563,13 +668,13 @@ function createEmptyState() {
   const sections = {};
   for (const s of SECTIONS) {
     sections[s.id] = {
-      answers: {},        // { qIndex: optionIndex }
+      answers: {},
       checked: false,
       correctCount: 0,
       part2Text: ["", ""],
       part2Shown: [false, false],
       remainingSec: TIMER_SECONDS,
-      timerRunning: false,
+      spentSec: 0,
       expired: false
     };
   }
@@ -592,7 +697,7 @@ function loadState() {
           part2Text: Array.isArray(saved.part2Text) ? [saved.part2Text[0] || "", saved.part2Text[1] || ""] : ["", ""],
           part2Shown: Array.isArray(saved.part2Shown) ? [Boolean(saved.part2Shown[0]), Boolean(saved.part2Shown[1])] : [false, false],
           remainingSec: typeof saved.remainingSec === "number" ? Math.max(0, saved.remainingSec) : TIMER_SECONDS,
-          timerRunning: false,
+          spentSec: typeof saved.spentSec === "number" ? Math.max(0, saved.spentSec) : 0,
           expired: Boolean(saved.expired)
         };
       }
@@ -606,6 +711,7 @@ function loadState() {
 let state = loadState();
 let currentSectionId = null;
 let timerInterval = null;
+let onlyMistakes = false;
 
 function saveState() {
   try {
@@ -639,8 +745,10 @@ function updateOverallSummary() {
     totalQuestions += s.part1.length;
     totalCorrect += state.sections[s.id].correctCount;
   }
+  const pct = totalQuestions ? Math.round((totalCorrect / totalQuestions) * 100) : 0;
   document.getElementById("overall-summary").textContent =
-    `Верных ответов в части 1: ${totalCorrect} из ${totalQuestions}`;
+    `Верных ответов в части 1: ${totalCorrect} из ${totalQuestions} (${pct}%)`;
+  document.getElementById("overall-bar").style.width = `${pct}%`;
 }
 
 function renderCatalog() {
@@ -650,14 +758,22 @@ function renderCatalog() {
     const st = state.sections[s.id];
     const card = document.createElement("div");
     card.className = "section-card";
+    card.tabIndex = 0;
+    card.role = "button";
     card.onclick = () => openSection(s.id);
+    card.onkeydown = (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openSection(s.id);
+      }
+    };
     card.innerHTML = `
       <div>
         <h3>${s.title}</h3>
         <p>${s.desc}</p>
       </div>
       <div>
-        <span class="badge">Часть 1: ${st.correctCount}/${s.part1.length} · ${formatTime(st.remainingSec)}</span>
+        <span class="badge">Часть 1: ${st.correctCount}/${s.part1.length} · Потрачено: ${formatTime(st.spentSec)}</span>
       </div>
     `;
     grid.appendChild(card);
@@ -667,6 +783,7 @@ function renderCatalog() {
 
 function showCatalog() {
   pauseTimer();
+  onlyMistakes = false;
   currentSectionId = null;
   document.getElementById("section-view").classList.add("hidden");
   document.getElementById("catalog-view").classList.remove("hidden");
@@ -676,6 +793,7 @@ function showCatalog() {
 
 function openSection(id) {
   pauseTimer();
+  onlyMistakes = false;
   currentSectionId = id;
   const s = getSection(id);
   document.getElementById("catalog-view").classList.add("hidden");
@@ -693,18 +811,27 @@ function openSection(id) {
 function updateSectionStats() {
   const s = getSection(currentSectionId);
   const st = state.sections[currentSectionId];
-  const answeredCount = Object.keys(st.answers).length;
   const part2Done = st.part2Text.filter(t => t.trim().length > 0).length;
 
   document.getElementById("stat-part1").textContent = `${st.correctCount} / ${s.part1.length}`;
-  document.getElementById("stat-checked").textContent = `${st.checked ? s.part1.length : answeredCount} / ${s.part1.length}`;
   document.getElementById("stat-timer").textContent = formatTime(st.remainingSec);
+  document.getElementById("stat-spent").textContent = formatTime(st.spentSec);
   document.getElementById("stat-part2").textContent = `${part2Done} / ${s.part2.length}`;
 
   const startBtn = document.getElementById("timer-start-btn");
   startBtn.disabled = st.expired || Boolean(timerInterval);
   startBtn.textContent = st.expired ? "Время вышло" : (timerInterval ? "Идёт тренировка" : "Начать тренировку");
   document.getElementById("check-all-btn").disabled = st.expired;
+
+  const mistakesBtn = document.getElementById("mistakes-btn");
+  mistakesBtn.classList.toggle("btn-active", onlyMistakes);
+}
+
+function toggleMistakesFilter() {
+  onlyMistakes = !onlyMistakes;
+  renderPart1();
+  updateSectionStats();
+  showToast(onlyMistakes ? "Показаны ошибки и не отвеченные вопросы" : "Показаны все вопросы");
 }
 
 function renderPart1() {
@@ -713,7 +840,20 @@ function renderPart1() {
   const box = document.getElementById("part1-box");
   box.innerHTML = "";
 
-  s.part1.forEach((item, qi) => {
+  const indices = s.part1
+    .map((item, qi) => ({ item, qi }))
+    .filter(({ item, qi }) => {
+      if (!onlyMistakes) return true;
+      const chosen = st.answers[qi];
+      return chosen === undefined || (st.checked && chosen !== item.correct);
+    });
+
+  if (indices.length === 0) {
+    box.innerHTML = `<p class="subtitle">Ошибок и пропусков в этом разделе нет.</p>`;
+    return;
+  }
+
+  indices.forEach(({ item, qi }) => {
     const qDiv = document.createElement("div");
     qDiv.className = "question";
 
@@ -834,6 +974,7 @@ function startTimer() {
   timerInterval = setInterval(() => {
     if (st.remainingSec > 0) {
       st.remainingSec -= 1;
+      st.spentSec += 1;
       saveState();
       updateSectionStats();
     }
@@ -861,6 +1002,7 @@ function resetTimer() {
   pauseTimer();
   const st = state.sections[currentSectionId];
   st.remainingSec = TIMER_SECONDS;
+  st.spentSec = 0;
   st.expired = false;
   saveState();
   renderPart1();
@@ -872,8 +1014,8 @@ function resetTimer() {
 function resetCurrentSection() {
   if (!currentSectionId) return;
   pauseTimer();
-  const fresh = createEmptyState().sections[currentSectionId];
-  state.sections[currentSectionId] = fresh;
+  onlyMistakes = false;
+  state.sections[currentSectionId] = createEmptyState().sections[currentSectionId];
   saveState();
   renderPart1();
   renderPart2();
@@ -889,20 +1031,72 @@ function resetAll() {
   showToast("Весь прогресс сброшен");
 }
 
-async function sendReport(sectionId = null) {
+function buildReportText(sectionId = null) {
   const lines = ["Отчёт по подготовке к ЕГЭ по биологии"];
   const list = sectionId ? SECTIONS.filter(s => s.id === sectionId) : SECTIONS;
   for (const s of list) {
     const st = state.sections[s.id];
     const p2 = st.part2Text.filter(t => t.trim().length > 0).length;
-    lines.push(`${s.title}: часть 1 — ${st.correctCount}/${s.part1.length}, часть 2 — ${p2}/${s.part2.length}, таймер — ${formatTime(st.remainingSec)}`);
+    lines.push(
+      `${s.title}: часть 1 — ${st.correctCount}/${s.part1.length}, часть 2 — ${p2}/${s.part2.length}, потрачено — ${formatTime(st.spentSec)}`
+    );
   }
-  const text = lines.join("\n");
+  return lines.join("\n");
+}
+
+async function openReportModal(sectionId = null) {
+  const text = buildReportText(sectionId);
+  document.getElementById("report-text").textContent = text;
+  document.getElementById("mailto-link").href =
+    `mailto:?subject=${encodeURIComponent("Отчёт ЕГЭ по биологии")}&body=${encodeURIComponent(text)}`;
+  document.getElementById("report-modal").classList.remove("hidden");
   try {
     await navigator.clipboard?.writeText(text);
+    showToast("Отчёт скопирован в буфер обмена");
   } catch {}
-  window.location.href = `mailto:?subject=${encodeURIComponent("Отчёт ЕГЭ по биологии")}&body=${encodeURIComponent(text)}`;
-  showToast("Отчёт скопирован и открыт почтовый клиент");
+}
+
+async function copyReportOnly() {
+  const text = document.getElementById("report-text").textContent;
+  try {
+    await navigator.clipboard?.writeText(text);
+    showToast("Скопировано");
+  } catch {
+    showToast("Не удалось скопировать автоматически");
+  }
+}
+
+function closeReportModal() {
+  document.getElementById("report-modal").classList.add("hidden");
+}
+
+function exportProgress() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "bio_ege_progress.json";
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast("Прогресс выгружен в JSON");
+}
+
+function importProgress(event) {
+  const file = event.target.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      localStorage.setItem(STORAGE_KEY, String(reader.result));
+      state = loadState();
+      renderCatalog();
+      showToast("Прогресс загружен");
+    } catch {
+      showToast("Ошибка чтения файла");
+    }
+  };
+  reader.readAsText(file);
+  event.target.value = "";
 }
 
 renderCatalog();
