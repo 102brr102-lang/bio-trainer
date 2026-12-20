@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Генетика — Тренажёр ЕГЭ по биологии</title>
+  <style>
+    /* Единая цветовая палитра и переменные каталога */
+    :root {
+      --bg-color: #f8faf8;
+      --surface-color: #ffffff;
+      --text-main: #1f2933;
+      --text-muted: #52606d;
+      --accent-color: #2e7d32;
+      --accent-hover: #1b5e20;
+      --accent-light: #e8f5e9;
+      --border-color: #e4e9e4;
+      --correct-bg: #e8f5e9;
+      --correct-border: #2e7d32;
+      --wrong-bg: #ffebee;
+      --wrong-border: #c62828;
+      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 8px 20px rgba(46, 125, 50, 0.12);
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      min-width: 360px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+
+    /* Навигация и верхняя панель */
+    .topbar {
+      background-color: var(--surface-color);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .back-link {
+      color: var(--accent-color);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .back-link:hover,
+    .back-link:focus-visible {
+      text-decoration: underline;
+    }
+
+    .timer-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .timer-display {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      font-size: 1.05rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      background-color: var(--accent-light);
+      color: var(--accent-color);
+      border: 1px solid #c8e6c9;
+    }
+
+    .timer-display.expired {
+      background-color: var(--wrong-bg);
+      color: var(--wrong-border);
+      border-color: #ef9a9a;
+    }
+
+    /* Карточки и секции */
+    .card {
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--accent-color);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.25rem;
+    }
+
+    h1 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.35rem;
+    }
+
+    h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--accent-color);
+      margin-bottom: 0.85rem;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Блок теории */
+    .theory p {
+      margin-bottom: 0.85rem;
+      color: var(--text-main);
+      font-size: 0.96rem;
+    }
+
+    .formula-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .formula-box {
+      background-color: var(--bg-color);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      font-size: 0.92rem;
+    }
+
+    .formula-box strong {
+      color: var(--accent-color);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .scheme-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 0.35rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88rem;
+    }
+
+    .scheme-chip {
+      background-color: var(--surface-color);
+      border: 1px solid #c8e6c9;
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+    }
+
+    /* Сводка прогресса */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+
+    .stat-item {
+      background-color: var(--bg-color);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 0.75rem 0.9rem;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .stat-value {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* Кнопки */
+    .btn {
+      appearance: none;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 0.65rem 1.1rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-color);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--accent-light);
+      color: var(--accent-color);
+      border-color: #c8e6c9;
+    }
+
+    .btn-outline {
+      background-color: var(--surface-color);
+      color: var(--text-main);
+      border-color: var(--border-color);
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    /* Задания 1 части */
+    .question-card {
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+      margin-bottom: 0.9rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .question-card.is-correct {
+      background-color: var(--correct-bg);
+      border-color: var(--correct-border);
+    }
+
+    .question-card.is-wrong {
+      background-color: var(--wrong-bg);
+      border-color: var(--wrong-border);
+    }
+
+    .question-head {
+      font-weight: 600;
+      margin-bottom: 0.7rem;
+      font-size: 1rem;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      padding: 0.55rem 0.7rem;
+      border-radius: 8px;
+      background-color: var(--bg-color);
+      border: 1px solid var(--border-color);
+      cursor: pointer;
+      font-size: 0.93rem;
+    }
+
+    .option-label input {
+      margin-top: 0.2rem;
+      accent-color: var(--accent-color);
+    }
+
+    .option-label.correct-option {
+      background-color: var(--correct-bg);
+      border-color: var(--correct-border);
+      font-weight: 600;
+    }
+
+    .option-label.wrong-option {
+      background-color: var(--wrong-bg);
+      border-color: var(--wrong-border);
+    }
+
+    .explanation {
+      margin-top: 0.7rem;
+      padding: 0.7rem 0.85rem;
+      border-radius: 8px;
+      background-color: rgba(255, 255, 255, 0.85);
+      border-left: 3px solid var(--accent-color);
+      font-size: 0.9rem;
+      color: var(--text-main);
+      display: none;
+    }
+
+    .explanation.visible {
+      display: block;
+    }
+
+    /* Задания 2 части */
+    .textarea {
+      width: 100%;
+      min-height: 130px;
+      padding: 0.8rem;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      resize: vertical;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      margin-top: 0.5rem;
+    }
+
+    .textarea:focus {
+      outline: 2px solid var(--accent-color);
+      border-color: var(--accent-color);
+      background-color: var(--surface-color);
+    }
+
+    .model-answer {
+      margin-top: 0.85rem;
+      padding: 0.9rem 1rem;
+      border-radius: 10px;
+      background-color: var(--accent-light);
+      border: 1px solid #a5d6a7;
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    .model-answer.visible {
+      display: block;
+    }
+
+    .status-note {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 0.45rem;
+    }
+
+    .toast {
+      margin-top: 0.75rem;
+      padding: 0.7rem 0.95rem;
+      border-radius: 10px;
+      background-color: var(--accent-light);
+      color: var(--accent-hover);
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .toast.visible {
+      display: block;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-color);
+      margin-top: 1.5rem;
+      background-color: var(--surface-color);
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 1.5rem;
+      }
+
+      .card {
+        padding: 1.5rem;
+      }
+
+      .formula-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Верхняя панель с возвратом в каталог и таймером -->
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="back-link">← Назад к каталогу</a>
+      <div class="timer-box">
+        <span id="timerDisplay" class="timer-display" aria-live="polite">25:00</span>
+        <button type="button" id="startBtn" class="btn btn-primary">Начать тренировку</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- Заголовок и сводка прогресса -->
+    <section class="card">
+      <h1>Генетика — тренажёр ЕГЭ</h1>
+      <p class="subtitle">15 заданий первой части, 2 задания с развёрнутым ответом и таймер на 25 минут.</p>
+
+      <div class="stats-grid" id="statsGrid">
+        <div class="stat-item">
+          <span class="stat-label">Часть 1 (верно)</span>
+          <span class="stat-value" id="statCorrect">0 / 15</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Пройдено вопросов</span>
+          <span class="stat-value" id="statAnswered">0 / 15</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Затрачено времени</span>
+          <span class="stat-value" id="statElapsed">00:00</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Часть 2</span>
+          <span class="stat-value" id="statPart2">0 / 2</span>
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <button type="button" id="sendReportBtn" class="btn btn-secondary">Отправить результат</button>
+        <button type="button" id="resetProgressBtn" class="btn btn-outline">Сбросить прогресс</button>
+      </div>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- Блок теории -->
+    <section class="card theory" aria-labelledby="theoryHeading">
+      <h2 id="theoryHeading">Теория: основы генетики</h2>
+      <p>
+        <strong>Законы Менделя</strong> описывают закономерности наследования признаков при половом размножении. Первый закон (единообразия гибридов первого поколения) гласит, что при скрещивании гомозиготных особей по альтернативным признакам всё поколение F1 единообразно по фенотипу. Второй закон (расщепления) показывает, что у гибридов F1 при самоопылении в F2 происходит расщепление по фенотипу 3:1 и по генотипу 1:2:1.
+      </p>
+      <p>
+        <strong>Моногибридное скрещивание</strong> анализирует наследование одной пары альтернативных признаков. Если доминирование неполное (промежуточный характер наследования), расщепление по фенотипу и генотипу в F2 совпадает и составляет 1:2:1. Для проверки генотипа особи с доминантным фенотипом применяют анализирующее скрещивание с рецессивной гомозиготой (aa).
+      </p>
+      <p>
+        <strong>Дигибридное скрещивание</strong> рассматривает две пары неаллельных генов. По третьему закону Менделя (независимого наследования) гены, расположенные в разных парах гомологичных хромосом, наследуются независимо, что при скрещивании дигетерозигот (AaBb × AaBb) даёт фенотипическое расщепление 9:3:3:1.
+      </p>
+      <p>
+        <strong>Сцепленное наследование</strong> (закон Моргана) возникает, когда гены находятся в одной хромосоме и образуют группу сцепления. Полное сцепление даёт два типа гамет и расщепление 3:1 (при дигетерозиготе). При кроссинговере в профазе I мейоза образуются рекомбинантные гаметы; частота кроссинговера прямо пропорциональна расстоянию между генами (1% = 1 морганида).
+      </p>
+      <p>
+        <strong>Модификационная изменчивость</strong> не затрагивает генотип и возникает под влиянием условий среды в пределах нормы реакции. Она носит массовый, обратимый и адаптивный характер, а её количественные показатели описываются вариационным рядом и кривой нормального распределения.
+      </p>
+      <p>
+        <strong>Мутационная изменчивость</strong> связана с изменениями наследственного материала (генные, хромосомные и геномные мутации). Мутации случайны, ненаправлены и могут передаваться потомству, если возникают в генеративных клетках.
+      </p>
+      <p>
+        <strong>Алгоритм решения задач ЕГЭ</strong> включает запись условия (P, G, F1, F2), определение доминантного и рецессивного признаков, проверку сцепления с половыми хромосомами (X, Y) или аутосомами, составление решётки Пеннета для сложных случаев и проверку соответствия полученного расщепления условию задачи.
+      </p>
+
+      <div class="formula-grid">
+        <div class="formula-box">
+          <strong>Моногибридное (полное доминирование)</strong>
+          <div class="scheme-flow">
+            <span class="scheme-chip">Aa × Aa</span>
+            <span>→</span>
+            <span class="scheme-chip">F2: 3A_ : 1aa</span>
+            <span class="scheme-chip">1AA : 2Aa : 1aa</span>
+          </div>
+        </div>
+        <div class="formula-box">
+          <strong>Дигибридное (независимое)</strong>
+          <div class="scheme-flow">
+            <span class="scheme-chip">AaBb × AaBb</span>
+            <span>→</span>
+            <span class="scheme-chip">9 : 3 : 3 : 1</span>
+          </div>
+        </div>
+        <div class="formula-box">
+          <strong>Анализирующее скрещивание</strong>
+          <div class="scheme-flow">
+            <span class="scheme-chip">Aa × aa</span>
+            <span>→</span>
+            <span class="scheme-chip">1Aa : 1aa (50% / 50%)</span>
+          </div>
+        </div>
+        <div class="formula-box">
+          <strong>Частота кроссинговера</strong>
+          <div class="scheme-flow">
+            <span class="scheme-chip">p = (N_рек / N_общ) × 100%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Тренажёр первой части -->
+    <section class="card" aria-labelledby="part1Heading">
+      <h2 id="part1Heading">Часть 1. Тестовые задания (15 вопросов)</h2>
+      <div id="questionsContainer"></div>
+      <div class="actions-row">
+        <button type="button" id="checkPart1Btn" class="btn btn-primary">Проверить ответы</button>
+      </div>
+    </section>
+
+    <!-- Тренажёр второй части -->
+    <section class="card" aria-labelledby="part2Heading">
+      <h2 id="part2Heading">Часть 2. Задания с развёрнутым ответом</h2>
+      <div id="part2Container"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Учебный проект</p>
+  </footer>
+
+  <script>
+    // Ключ для сохранения прогресса в localStorage
+    const STORAGE_KEY = 'genetics_progress';
+    const TOTAL_SECONDS = 25 * 60; // 25 минут
+
+    // 15 заданий первой части по генетике ЕГЭ
+    const QUESTIONS = [
+      {
+        id: 1,
+        text: 'Какое фенотипическое расщепление по потомству получится при анализирующем скрещивании моногетерозиготы (Aa) при полном доминировании?',
+        options: ['3 : 1', '1 : 1', '1 : 2 : 1', '9 : 3 : 3 : 1'],
+        correct: 1,
+        explanation: 'При скрещивании Aa × aa образуются гаметы A, a и a; потомки имеют генотипы Aa и aa в соотношении 1:1.'
+      },
+      {
+        id: 2,
+        text: 'Какой закон Менделя формулирует единообразие гибридов первого поколения при скрещивании гомозиготных особей?',
+        options: ['Закон расщепления', 'Закон независимого наследования', 'Закон единообразия гибридов F1', 'Закон сцепленного наследования'],
+        correct: 2,
+        explanation: 'Первый закон Менделя (правило единообразия F1) описывает одинаковый фенотип у всех потомков при скрещивании AA × aa.'
+      },
+      {
+        id: 3,
+        text: 'Сколько типов гамет образует дигетерозигота AaBb при независимом наследовании генов?',
+        options: ['
