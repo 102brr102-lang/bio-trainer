@@ -1,1203 +1,178 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Подготовка к ЕГЭ по биологии</title>
-  <style>
-    :root {
-      --accent: #2e7d32;
-      --accent-light: #e8f5e9;
-      --accent-dark: #1b5e20;
-      --bg: #f6f8f6;
-      --card: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-      --danger: #dc2626;
-      --danger-bg: #fef2f2;
-      --ok-bg: #ecfdf5;
-      --ok: #047857;
-      --radius: 14px;
-      --shadow: 0 2px 10px rgba(0,0,0,0.05);
+const BIO_THEORY_PACK = {
+  version: "1.0",
+  storageKey: "bio_ege_platform_v1",
+  sections: [
+    {
+      id: "botany",
+      title: "Ботаника",
+      topics: [
+        {
+          id: "bot_tissues",
+          title: "Ткани растений",
+          summary: "Меристемы, покровные, проводящие, механические, основные и выделительные ткани.",
+          keyPoints: [
+            "Меристемы: верхушечные (рост в длину), боковые (камбий, феллоген), вставочные (основания междоузлий), раневые (каллюс).",
+            "Покровные: эпидерма/ризодерма (устьица), перидерма (пробка, феллоген, феллодерма), корка (ритидом).",
+            "Проводящие: ксилема (трахеиды, сосуды — мёртвые элементы) и флоэма (ситовидные трубки — живые безъядерные клетки при клетках-спутницах).",
+            "Механические: колленхима (живая, неравномерно утолщённые стенки) и склеренхима (волокна, склереиды)."
+          ],
+          traps: [
+            "Луб и древесина — комплексы тканей, а не одна клетка.",
+            "Пробка — часть перидермы, а корка (ритидом) — совокупность всех отмерших тканей поверх перидермы."
+          ],
+          svgSlot: "bot_tissues_svg"
+        },
+        {
+          id: "bot_organs_water",
+          title: "Корень, побег, лист и водный режим",
+          summary: "Зоны корня, метаморфозы побега и листа, восходящий и нисходящий транспорт.",
+          keyPoints: [
+            "Зоны корня: чехлик → деления → растяжения → всасывания → проведения (боковые корни закладываются эндогенно).",
+            "Водный режим: корневое давление + транспирация (сосущий ток, когезионно-адгезионная теория).",
+            "Флоэмный транспорт идёт от доноров к акцепторам по градиенту тургорного давления."
+          ],
+          traps: [
+            "Клубень картофеля — побег (глазки-почки, чечевички); корнеплод — главный корень + основание побега.",
+            "Гуттация — выделение капельно-жидкой воды через гидатоды, а не испарение через устьица."
+          ],
+          svgSlot: "bot_water_svg"
+        },
+        {
+          id: "bot_cycles_flower",
+          title: "Жизненные циклы, цветок, семя и плод",
+          summary: "Смена поколений (n ↔ 2n), двойное оплодотворение и классификация плодов.",
+          keyPoints: [
+            "У мхов доминирует гаметофит (n), у остальных высших растений — спорофит (2n).",
+            "Двойное оплодотворение у покрытосеменных: зигота (2n) + триплоидный эндосперм (3n); у голосеменных эндосперм гаплоидный (n).",
+            "Оплодотворение без воды (пыльцевая трубка) не отменяет опыление ветром, водой или животными."
+          ],
+          traps: [
+            "Боб (семена на створках) vs стручок (семена на ложной перегородке).",
+            "Зерновка (околоплодник сросся с кожурой) vs семянка (не сросся)."
+          ],
+          svgSlot: "bot_cycles_svg"
+        }
+      ]
+    },
+    {
+      id: "zoology_invert",
+      title: "Зоология беспозвоночных",
+      topics: [
+        {
+          id: "zoo_inv_overview",
+          title: "Типы беспозвоночных и усложнение систем",
+          summary: "Симметрия, зародышевые листки, полость тела и ключевые признаки типов.",
+          keyPoints: [
+            "Полость тела: паренхима (плоские) → первичная (круглые) → целом (кольчатые, моллюски, иглокожие) → миксоцель (членистоногие).",
+            "Выделение: протонефридии (пламенные клетки) vs метанефридии (нефростом) vs мальпигиевы сосуды."
+          ],
+          traps: [
+            "У цестод нет кишечника — всасывание идёт всей поверхностью тегумента.",
+            "У круглых червей нет кольцевых мышц; головоногие моллюски имеют фактически замкнутый кровоток."
+          ],
+          svgSlot: "zoo_invert_svg"
+        }
+      ]
+    },
+    {
+      id: "zoology_chord",
+      title: "Хордовые и позвоночные",
+      topics: [
+        {
+          id: "zoo_chord_classes",
+          title: "Сравнение классов позвоночных",
+          summary: "Покровы, дыхание, кровообращение, терморегуляция и амниотическое развитие.",
+          keyPoints: [
+            "Анамнии (рыбы, земноводные) vs амниоты (рептилии, птицы, млекопитающие).",
+            "Гомойотермия (птицы, млекопитающие): 4-камерное сердце, двойное дыхание у птиц, диафрагма и 3 слуховые косточки у млекопитающих."
+          ],
+          traps: [
+            "У крокодилов сохраняется возможность смешения крови через межаортальный проток.",
+            "Однопроходные — млекопитающие с яйцекладкой и клоакой, но выкармливают детёнышей молоком."
+          ],
+          svgSlot: "zoo_chord_svg"
+        }
+      ]
+    },
+    {
+      id: "anatomy",
+      title: "Анатомия и физиология человека",
+      topics: [
+        {
+          id: "anat_systems",
+          title: "Регуляция, транспорт, обмен и ВНД",
+          summary: "Нервная и эндокринная системы, кровь, кровообращение, дыхание, пищеварение и нефрон.",
+          keyPoints: [
+            "В малом круге лёгочные вены несут артериальную кровь, лёгочная артерия — венозную.",
+            "Нефрон: фильтрация в капсуле (первичная моча близка к плазме) → реабсорбция и секреция в канальцах."
+          ],
+          traps: [
+            "Желчь не содержит пищеварительных ферментов — она эмульгирует жиры.",
+            "Дыхательный центр в норме реагирует прежде всего на рост CO2 и сдвиг pH."
+          ],
+          svgSlot: "anat_systems_svg"
+        }
+      ]
+    },
+    {
+      id: "evolution",
+      title: "Эволюция",
+      topics: [
+        {
+          id: "evo_micro_macro",
+          title: "СТЭ, отбор, макроэволюция и антропогенез",
+          summary: "Элементарная единица, формы отбора, пути и направления эволюции.",
+          keyPoints: [
+            "Элементарная единица эволюции — популяция; формы отбора: движущий, стабилизирующий, дизруптивный.",
+            "Направления (Северцов): ароморфоз, идиоадаптация, общая дегенерация."
+          ],
+          traps: [
+            "Гомологичные органы (общий план/происхождение) vs аналогичные (сходная функция).",
+            "Рудименты есть у всех особей вида, атавизмы проявляются у отдельных особей."
+          ],
+          svgSlot: "evo_svg"
+        }
+      ]
+    },
+    {
+      id: "ecology",
+      title: "Экология",
+      topics: [
+        {
+          id: "eco_systems",
+          title: "Факторы, биоценозы, пирамиды и сукцессии",
+          summary: "Законы минимума и толерантности, трофические уровни, правило 10% и смена сообществ.",
+          keyPoints: [
+            "Функциональные группы: продуценты, консументы, редуценты.",
+            "Правило экологической пирамиды (Линдемана): на следующий уровень переходит в среднем около 10% энергии."
+          ],
+          traps: [
+            "Экологическая ниша ≠ местообитание; не все грибы и бактерии — редуценты.",
+            "Пирамида биомассы может быть перевёрнутой, пирамида энергии всегда сужается к вершине."
+          ],
+          svgSlot: "eco_svg"
+        }
+      ]
+    },
+    {
+      id: "genetics",
+      title: "Генетика и молекулярная биология",
+      topics: [
+        {
+          id: "gen_core",
+          title: "Матричные синтезы, деление и закономерности наследования",
+          summary: "Репликация, транскрипция, трансляция, митоз/мейоз, Мендель, Морган и изменчивость.",
+          keyPoints: [
+            "Синтез нуклеиновых кислот идёт в направлении 5' → 3'; генетический код триплетный, вырожденный, универсальный, неперекрывающийся.",
+            "Мейоз I (редукционный, кроссинговер) + мейоз II (эквационный); сцепление и кроссинговер (Морган)."
+          ],
+          traps: [
+            "Кроссинговер не меняет число хромосом, а меняет комбинации аллелей.",
+            "При неполном доминировании расщепление по фенотипу и генотипу в F2 совпадает (1:2:1)."
+          ],
+          svgSlot: "gen_svg"
+        }
+      ]
     }
-    *, *::before, *::after { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      min-width: 360px;
-    }
-    .container {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 20px 14px 60px;
-    }
-    header.top {
-      text-align: center;
-      margin-bottom: 22px;
-    }
-    h1 {
-      margin: 0 0 6px;
-      font-size: clamp(22px, 4vw, 32px);
-    }
-    .subtitle {
-      color: var(--muted);
-      font-size: 14px;
-      margin: 0;
-    }
-    .card {
-      background: var(--card);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      border-left: 5px solid var(--accent);
-      padding: 18px;
-      margin-bottom: 18px;
-    }
-    .progress-bar {
-      width: 100%;
-      height: 8px;
-      background: #e5e7eb;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 10px;
-    }
-    .progress-bar > span {
-      display: block;
-      height: 100%;
-      background: var(--accent);
-      width: 0%;
-      transition: width .25s ease;
-    }
-    .catalog-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-    }
-    .section-card {
-      background: var(--card);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      border-left: 5px solid var(--accent);
-      padding: 16px;
-      cursor: pointer;
-      transition: transform .12s ease, box-shadow .12s ease;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 120px;
-    }
-    .section-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
-    }
-    .section-card h3 {
-      margin: 0 0 6px;
-      color: var(--accent);
-      font-size: 17px;
-    }
-    .section-card p {
-      margin: 0 0 10px;
-      color: var(--muted);
-      font-size: 13px;
-    }
-    .badge {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 12px;
-      background: var(--accent-light);
-      color: var(--accent-dark);
-      font-weight: 600;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 9px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-    }
-    .btn:hover:not(:disabled) { background: #f9fafb; }
-    .btn:disabled { opacity: .55; cursor: not-allowed; }
-    .btn-primary {
-      background: var(--accent-light);
-      border-color: #c8e6c9;
-      color: var(--accent-dark);
-    }
-    .btn-primary:hover:not(:disabled) { background: #d7efd9; }
-    .btn-active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-    .btn-danger {
-      color: var(--danger);
-      border-color: #fecaca;
-      background: #fff;
-    }
-    .row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
-      gap: 10px;
-      margin: 14px 0;
-    }
-    .stat-box {
-      background: #f9fafb;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-    }
-    .stat-box .label {
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .stat-box .value {
-      font-size: 18px;
-      font-weight: 700;
-      margin-top: 2px;
-      font-variant-numeric: tabular-nums;
-    }
-    .theory h4 {
-      color: var(--accent);
-      margin: 14px 0 6px;
-      font-size: 16px;
-    }
-    .theory h4:first-child { margin-top: 0; }
-    .theory p { margin: 0 0 10px; }
-    .theory table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 8px 0 12px;
-      font-size: 13px;
-    }
-    .theory th, .theory td {
-      border: 1px solid var(--border);
-      padding: 6px 8px;
-      text-align: left;
-    }
-    .theory th { background: #f3f4f6; }
-    .svg-scheme {
-      width: 100%;
-      max-width: 640px;
-      height: auto;
-      display: block;
-      margin: 10px 0 14px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: #fafcfa;
-    }
-    .question {
-      border-top: 1px solid var(--border);
-      padding: 14px 0;
-    }
-    .question:first-child { border-top: none; }
-    .q-text {
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-    .options label {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      padding: 6px 8px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 14px;
-    }
-    .options label:hover { background: #f9fafb; }
-    .options input { margin-top: 3px; accent-color: var(--accent); }
-    .correct { background: var(--ok-bg); color: var(--ok); font-weight: 600; }
-    .wrong { background: var(--danger-bg); color: var(--danger); font-weight: 600; }
-    .explanation {
-      margin-top: 8px;
-      padding: 8px 10px;
-      border-radius: 8px;
-      background: #f3f4f6;
-      font-size: 13px;
-      color: #374151;
-      display: none;
-    }
-    .explanation.show { display: block; }
-    textarea {
-      width: 100%;
-      min-height: 110px;
-      padding: 10px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      font-family: inherit;
-      font-size: 14px;
-      resize: vertical;
-      margin: 8px 0;
-    }
-    .ref-answer {
-      display: none;
-      margin-top: 8px;
-      padding: 10px;
-      border-radius: 10px;
-      background: var(--accent-light);
-      border: 1px solid #c8e6c9;
-      font-size: 14px;
-      white-space: pre-line;
-    }
-    .ref-answer.show { display: block; }
-
-    /* Модальное окно отчёта */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(17, 24, 39, 0.55);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 1000;
-    }
-    .modal {
-      background: #fff;
-      border-radius: var(--radius);
-      max-width: 560px;
-      width: 100%;
-      padding: 18px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-    }
-    .modal h3 { margin: 0 0 8px; color: var(--accent); }
-    .modal pre {
-      background: #f6f8f6;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      font-size: 13px;
-      white-space: pre-wrap;
-      margin: 10px 0 14px;
-      max-height: 280px;
-      overflow: auto;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #111827;
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-size: 14px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity .2s;
-      z-index: 1100;
-    }
-    .toast.show { opacity: 1; }
-    .hidden { display: none !important; }
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 12px;
-      margin-top: 30px;
-    }
-
-    @media print {
-      .btn, .toast, .modal-backdrop, #catalog-view .row button, #catalog-view .row label { display: none !important; }
-      body { background: #fff; }
-      .card, .section-card { box-shadow: none; break-inside: avoid; }
-    }
-    @media (max-width: 480px) {
-      .card { padding: 14px; }
-      .stat-box .value { font-size: 16px; }
-    }
-  </style>
-</head>
-<body>
-<div class="container">
-  <header class="top">
-    <h1>Подготовка к ЕГЭ по биологии</h1>
-    <p class="subtitle" id="subtitle">Каталог тренажёров для 10–11 классов</p>
-  </header>
-
-  <!-- Главная страница / каталог -->
-  <main id="catalog-view">
-    <div class="card">
-      <div class="row" style="justify-content: space-between;">
-        <div>
-          <strong>Общий прогресс</strong>
-          <div class="subtitle" id="overall-summary">Верных ответов в части 1: 0 из 70 (0%)</div>
-        </div>
-        <div class="row">
-          <button class="btn btn-primary" type="button" onclick="openReportModal()">Отчёт</button>
-          <button class="btn" type="button" onclick="exportProgress()">Экспорт JSON</button>
-          <label class="btn" style="margin:0;">
-            Импорт JSON
-            <input type="file" id="import-file" accept=".json,application/json" style="display:none;" onchange="importProgress(event)">
-          </label>
-          <button class="btn" type="button" onclick="window.print()">Печать</button>
-          <button class="btn btn-danger" type="button" onclick="resetAll()">Сбросить всё</button>
-        </div>
-      </div>
-      <div class="progress-bar"><span id="overall-bar"></span></div>
-    </div>
-    <div class="catalog-grid" id="catalog-grid"></div>
-  </main>
-
-  <!-- Страница раздела -->
-  <main id="section-view" class="hidden">
-    <div class="card">
-      <div class="row" style="justify-content: space-between;">
-        <button class="btn" type="button" onclick="showCatalog()">← Назад к каталогу</button>
-        <div class="row">
-          <button class="btn" type="button" onclick="window.print()">Печать</button>
-          <button class="btn btn-primary" type="button" onclick="openReportModal(currentSectionId)">Отчёт по разделу</button>
-        </div>
-      </div>
-      <h2 id="sec-title" style="margin: 14px 0 4px;"></h2>
-      <div class="subtitle" id="sec-desc"></div>
-
-      <div class="stats-grid">
-        <div class="stat-box">
-          <div class="label">Часть 1 (верно)</div>
-          <div class="value" id="stat-part1">0 / 10</div>
-        </div>
-        <div class="stat-box">
-          <div class="label">Таймер (25 мин)</div>
-          <div class="value" id="stat-timer">25:00</div>
-        </div>
-        <div class="stat-box">
-          <div class="label">Затрачено времени</div>
-          <div class="value" id="stat-spent">00:00</div>
-        </div>
-        <div class="stat-box">
-          <div class="label">Часть 2</div>
-          <div class="value" id="stat-part2">0 / 2</div>
-        </div>
-      </div>
-
-      <div class="row">
-        <button class="btn btn-primary" type="button" id="timer-start-btn" onclick="startTimer()">Начать тренировку</button>
-        <button class="btn" type="button" onclick="pauseTimer()">Пауза</button>
-        <button class="btn" type="button" onclick="resetTimer()">Сбросить таймер</button>
-        <button class="btn btn-danger" type="button" onclick="resetCurrentSection()">Сбросить раздел</button>
-      </div>
-    </div>
-
-    <!-- Теория -->
-    <div class="card theory" id="theory-box"></div>
-
-    <!-- Часть 1 -->
-    <div class="card">
-      <div class="row" style="justify-content: space-between; margin-bottom: 10px;">
-        <h3 style="margin:0; color:var(--accent);">Часть 1 — задания с выбором ответа</h3>
-        <div class="row">
-          <button class="btn" type="button" id="mistakes-btn" onclick="toggleMistakesFilter()">Работа над ошибками</button>
-          <button class="btn btn-primary" type="button" id="check-all-btn" onclick="checkAllPart1()">Проверить все ответы</button>
-        </div>
-      </div>
-      <div id="part1-box"></div>
-    </div>
-
-    <!-- Часть 2 -->
-    <div class="card">
-      <h3 style="margin:0 0 10px; color:var(--accent);">Часть 2 — задания с развёрнутым ответом</h3>
-      <div id="part2-box"></div>
-    </div>
-  </main>
-
-  <footer>Учебный проект</footer>
-</div>
-
-<!-- Модальное окно отчёта -->
-<div class="modal-backdrop hidden" id="report-modal" role="dialog" aria-modal="true" aria-labelledby="report-title">
-  <div class="modal">
-    <h3 id="report-title">Текстовый отчёт</h3>
-    <pre id="report-text"></pre>
-    <div class="row" style="justify-content: flex-end;">
-      <button class="btn" type="button" onclick="copyReportOnly()">Копировать</button>
-      <a class="btn btn-primary" id="mailto-link" href="#">Открыть почту</a>
-      <button class="btn btn-danger" type="button" onclick="closeReportModal()">Закрыть</button>
-    </div>
-  </div>
-</div>
-
-<div class="toast" id="toast"></div>
-
-<script>
-const STORAGE_KEY = "bio_ege_platform_v1";
-const TIMER_SECONDS = 25 * 60;
-
-// ====== БАЗА РАЗДЕЛОВ ======
-const SECTIONS = [
-  {
-    id: "botany",
-    title: "Ботаника",
-    desc: "Клетка и ткани растений, органы, систематика",
-    theory: `
-      <h4>Растительная клетка и ткани</h4>
-      <p>Клеточная стенка из целлюлозы, крупная центральная вакуоля с клеточным соком, пластиды (хлоропласты, хромопласты, лейкопласты), запасной углевод — крахмал. Ткани: образовательная (меристема), покровная, основная, проводящая (ксилема и флоэма), механическая.</p>
-      <svg class="svg-scheme" viewBox="0 0 640 120" role="img" aria-label="Схема транспорта веществ в растении">
-        <rect x="20" y="25" width="270" height="70" rx="10" fill="#e8f5e9" stroke="#2e7d32"/>
-        <text x="155" y="54" text-anchor="middle" font-size="14" font-weight="700" fill="#1b5e20">Ксилема (древесина)</text>
-        <text x="155" y="78" text-anchor="middle" font-size="12" fill="#374151">Вода и мин. соли ↑ (от корня к листьям)</text>
-        <rect x="350" y="25" width="270" height="70" rx="10" fill="#ffffff" stroke="#2e7d32"/>
-        <text x="485" y="54" text-anchor="middle" font-size="14" font-weight="700" fill="#1b5e20">Флоэма (луб)</text>
-        <text x="485" y="78" text-anchor="middle" font-size="12" fill="#374151">Органика ↓ (от листьев к корню и плодам)</text>
-      </svg>
-      <h4>Сравнение классов Покрытосеменных</h4>
-      <table>
-        <tr><th>Признак</th><th>Однодольные</th><th>Двудольные</th></tr>
-        <tr><td>Семядоли в семени</td><td>1</td><td>2</td></tr>
-        <tr><td>Корневая система</td><td>Мочковатая</td><td>Стержневая</td></tr>
-        <tr><td>Жилкование листьев</td><td>Параллельное или дуговое</td><td>Сетчатое</td></tr>
-        <tr><td>Число частей цветка</td><td>Кратно 3</td><td>Кратно 4 или 5</td></tr>
-      </table>
-      <h4>Систематика растений</h4>
-      <table>
-        <tr><th>Отдел</th><th>Ключевые признаки</th></tr>
-        <tr><td>Водоросли</td><td>Тело — таллом, нет органов и тканей, размножение спорами/половым путём</td></tr>
-        <tr><td>Мхи</td><td>Нет корней (ризоиды), преобладает гаметофит, спорофит — коробочка</td></tr>
-        <tr><td>Папоротники</td><td>Корни, корневище, листья-вайи, преобладает спорофит</td></tr>
-        <tr><td>Голосеменные</td><td>Семена на чешуях шишек, нет плода и цветка, чаще хвоя</td></tr>
-        <tr><td>Покрытосеменные</td><td>Цветок, плод с семенами, двойное оплодотворение (эндосперм 3n)</td></tr>
-      </table>
-    `,
-    part1: [
-      { q: "Какой органоид растительной клетки запасает крахмал?", options: ["Хлоропласт", "Лейкопласт", "Хромопласт", "Митохондрия"], correct: 1, exp: "Лейкопласты — бесцветные пластиды, запасающие крахмал, белки и жиры." },
-      { q: "Зона корня, где происходит всасывание воды и минеральных веществ:", options: ["Зона деления", "Зона роста", "Зона всасывания", "Зона проведения"], correct: 2, exp: "В зоне всасывания клетки имеют корневые волоски." },
-      { q: "У мхов в жизненном цикле преобладает:", options: ["Спорофит", "Гаметофит", "Зигота", "Протонема"], correct: 1, exp: "У мхов доминирует гаметофит (зелёное растение), спорофит — коробочка на ножке." },
-      { q: "Какое жилкование листьев характерно для однодольных?", options: ["Сетчатое", "Параллельное", "Дихотомическое", "Пальчатое"], correct: 1, exp: "У однодольных — параллельное или дуговое, у двудольных — сетчатое." },
-      { q: "Проводящая ткань, по которой вода и минеральные соли идут от корня вверх:", options: ["Флоэма", "Ксилема", "Камбий", "Перидерма"], correct: 1, exp: "Ксилема (древесина) проводит воду и минеральные вещества вверх; флоэма — органику вниз и в стороны." },
-      { q: "У голосеменных отсутствует:", options: ["Семя", "Цветок и плод", "Корень", "Лист"], correct: 1, exp: "У голосеменных есть семена, но нет цветка и плода; семена лежат на чешуях шишек." },
-      { q: "Какое размножение у папоротников преобладает в цикле?", options: ["Семенное", "Споровое", "Вегетативное почками", "Черенками"], correct: 1, exp: "Папоротники размножаются спорами, спорофит — крупное листовое растение." },
-      { q: "Устьица листа обеспечивают:", options: ["Проведение органики", "Газообмен и транспирацию", "Всасывание воды", "Запас питательных веществ"], correct: 1, exp: "Через устьица происходит газообмен и испарение воды (транспирация)." },
-      { q: "Корневая система двудольных обычно:", options: ["Мочковатая", "Стержневая", "Смешанная", "Отсутствует"], correct: 1, exp: "У двудольных — стержневая, у однодольных — мочковатая." },
-      { q: "Двойное оплодотворение у покрытосеменных приводит к образованию:", options: ["Только зиготы", "Зиготы и триплоидного эндосперма", "Только эндосперма", "Спорофита и гаметофита"], correct: 1, exp: "Один спермий оплодотворяет яйцеклетку (зигота), второй сливается с центральной клеткой (эндосперм 3n)." }
-    ],
-    part2: [
-      { q: "Назовите не менее трёх отличий растительной клетки от животной.", answer: "1) Клеточная стенка из целлюлозы. 2) Пластиды (хлоропласты и др.). 3) Крупная центральная вакуоля с клеточным соком. 4) Запасной углевод — крахмал (у животных — гликоген)." },
-      { q: "Объясните, почему мхи относят к высшим растениям, но они не достигают больших размеров и растут во влажных местах.", answer: "Мхи имеют побег и ризоиды, чередование поколений с преобладанием гаметофита; проводящая система слабо развита (нет настоящих сосудов), оплодотворение зависит от воды, поэтому они невелики и привязаны к влажным местообитаниям." }
-    ]
-  },
-  {
-    id: "zoology",
-    title: "Зоология",
-    desc: "Беспозвоночные и хордовые, сравнительная анатомия",
-    theory: `
-      <h4>Беспозвоночные: ключевые ароморфозы</h4>
-      <table>
-        <tr><th>Тип</th><th>Полость тела</th><th>Кровеносная система</th><th>Особенности</th></tr>
-        <tr><td>Кишечнополостные</td><td>Кишечная</td><td>Нет</td><td>Двуслойные, радиальная симметрия, стрекательные клетки</td></tr>
-        <tr><td>Плоские черви</td><td>Нет (паренхима)</td><td>Нет</td><td>Трёхслойные, двусторонняя симметрия</td></tr>
-        <tr><td>Круглые черви</td><td>Первичная</td><td>Нет</td><td>Несегментированное тело, кутикула, раздельнополые</td></tr>
-        <tr><td>Кольчатые черви</td><td>Вторичная (целом)</td><td>Замкнутая</td><td>Сегментация, брюшная нервная цепочка</td></tr>
-        <tr><td>Моллюски</td><td>Смешанная (остатки целома)</td><td>Незамкнутая (кроме головоногих)</td><td>Мантия, раковина, нога</td></tr>
-        <tr><td>Членистоногие</td><td>Смешанная (миксоцель)</td><td>Незамкнутая</td><td>Хитиновый экзоскелет, членистые конечности; у насекомых трахеи</td></tr>
-      </table>
-      <h4>Эволюция сердца у позвоночных</h4>
-      <svg class="svg-scheme" viewBox="0 0 640 110" role="img" aria-label="Эволюция камерности сердца позвоночных">
-        <rect x="14" y="20" width="135" height="70" rx="8" fill="#e8f5e9" stroke="#2e7d32"/>
-        <text x="81" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#1b5e20">Рыбы</text>
-        <text x="81" y="68" text-anchor="middle" font-size="11" fill="#374151">2 камеры · 1 круг</text>
-        <text x="163" y="59" text-anchor="middle" font-size="16" fill="#2e7d32">→</text>
-        <rect x="177" y="20" width="135" height="70" rx="8" fill="#e8f5e9" stroke="#2e7d32"/>
-        <text x="244" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#1b5e20">Земноводные</text>
-        <text x="244" y="68" text-anchor="middle" font-size="11" fill="#374151">3 камеры · 2 круга</text>
-        <text x="326" y="59" text-anchor="middle" font-size="16" fill="#2e7d32">→</text>
-        <rect x="340" y="20" width="135" height="70" rx="8" fill="#e8f5e9" stroke="#2e7d32"/>
-        <text x="407" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#1b5e20">Пресмыкающиеся</text>
-        <text x="407" y="68" text-anchor="middle" font-size="11" fill="#374151">3 + неп. перегородка</text>
-        <text x="489" y="59" text-anchor="middle" font-size="16" fill="#2e7d32">→</text>
-        <rect x="503" y="20" width="123" height="70" rx="8" fill="#ffffff" stroke="#2e7d32" stroke-width="2"/>
-        <text x="564" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#1b5e20">Птицы и млек.</text>
-        <text x="564" y="68" text-anchor="middle" font-size="11" fill="#374151">4 камеры · теплокр.</text>
-      </svg>
-    `,
-    part1: [
-      { q: "Какое животное относится к простейшим?", options: ["Гидра", "Инфузория-туфелька", "Планария", "Дождевой червь"], correct: 1, exp: "Инфузория-туфелька — одноклеточное простейшее." },
-      { q: "Стрекательные клетки характерны для:", options: ["Кишечнополостных", "Плоских червей", "Моллюсков", "Членистоногих"], correct: 0, exp: "Кишечнополостные (гидра, медузы) имеют стрекательные клетки для защиты и охоты." },
-      { q: "У круглых червей отсутствует:", options: ["Кровеносная система", "Первичная полость тела", "Пищеварительная система", "Кутикула"], correct: 0, exp: "У круглых червей нет кровеносной системы; полость тела первичная." },
-      { q: "Сколько пар ног у насекомых?", options: ["2", "3", "4", "5"], correct: 1, exp: "У насекомых 3 пары членистых ног (6 ног)." },
-      { q: "Дыхание насекомых осуществляется через:", options: ["Жабры", "Трахеи", "Лёгкие", "Кожу"], correct: 1, exp: "У насекомых трахейная система дыхания." },
-      { q: "Какой признак характерен для хордовых?", options: ["Хитиновый экзоскелет", "Хорда на стадии эмбриона", "Радиальная симметрия", "Отсутствие нервной трубки"], correct: 1, exp: "Хорда — осевой скелет хордовых; у позвоночных замещается позвоночником." },
-      { q: "Двухкамерное сердце характерно для:", options: ["Рыб", "Земноводных", "Пресмыкающихся", "Птиц"], correct: 0, exp: "У рыб сердце двухкамерное (1 предсердие, 1 желудочек), один круг кровообращения." },
-      { q: "Теплокровными животными являются:", options: ["Рыбы и земноводные", "Пресмыкающиеся и рыбы", "Птицы и млекопитающие", "Моллюски и насекомые"], correct: 2, exp: "Птицы и млекопитающие — теплокровные (гомойотермные)." },
-      { q: "Мантия и раковина характерны для:", options: ["Моллюсков", "Кольчатых червей", "Иглокожих", "Кишечнополостных"], correct: 0, exp: "Мантия — кожная складка моллюсков, выделяющая раковину." },
-      { q: "Личинка лягушки (головастик) дышит:", options: ["Лёгкими", "Жабрами", "Трахеями", "Только кожей"], correct: 1, exp: "Головастик дышит жабрами, взрослая лягушка — лёгкими и кожей." }
-    ],
-    part2: [
-      { q: "Назовите не менее трёх черт приспособленности птиц к полёту.", answer: "1) Крылья из перьев, облегчённый скелет (полые кости, киль). 2) Четырёхкамерное сердце и двойное дыхание (лёгкие + воздушные мешки). 3) Отсутствие зубов, наличие клюва и быстрый обмен веществ. 4) Срастание отделов скелета для прочности." },
-      { q: "Почему кольчатых червей считают более высокоорганизованными, чем плоских?", answer: "У кольчатых есть вторичная полость тела, замкнутая кровеносная система, сегментация тела и более сложная нервная система (брюшная нервная цепочка), чем у плоских червей." }
-    ]
-  },
-  {
-    id: "anatomy",
-    title: "Анатомия человека",
-    desc: "Ткани, системы органов, физиология, иммунитет",
-    theory: `
-      <h4>Ткани организма</h4>
-      <table>
-        <tr><th>Ткань</th><th>Строение</th><th>Функции</th></tr>
-        <tr><td>Эпителиальная</td><td>Плотные слои клеток, мало межкл. вещества</td><td>Покровная, защита, всасывание, секреция желёз</td></tr>
-        <tr><td>Соединительная</td><td>Много межклеточного вещества</td><td>Опора (кость, хрящ), транспорт (кровь), запас (жир)</td></tr>
-        <tr><td>Мышечная</td><td>Волокна с актином и миозином</td><td>Сокращение (гладкая, поперечнополосатая, сердечная)</td></tr>
-        <tr><td>Нервная</td><td>Нейроны и нейроглия</td><td>Возбудимость и проводимость, регуляция</td></tr>
-      </table>
-      <h4>Схема рефлекторной дуги</h4>
-      <svg class="svg-scheme" viewBox="0 0 640 90" role="img" aria-label="Схема рефлекторной дуги">
-        <rect x="10" y="22" width="106" height="46" rx="8" fill="#e8f5e9" stroke="#2e7d32"/>
-        <text x="63" y="50" text-anchor="middle" font-size="12" font-weight="700">Рецептор</text>
-        <text x="128" y="50" text-anchor="middle" font-size="14" fill="#2e7d32">→</text>
-        <rect x="140" y="22" width="118" height="46" rx="8" fill="#ffffff" stroke="#2e7d32"/>
-        <text x="199" y="42" text-anchor="middle" font-size="11" font-weight="700">Чувствит.</text>
-        <text x="199" y="57" text-anchor="middle" font-size="11">нейрон</text>
-        <text x="270" y="50" text-anchor="middle" font-size="14" fill="#2e7d32">→</text>
-        <rect x="282" y="22" width="76" height="46" rx="8" fill="#e8f5e9" stroke="#2e7d32"/>
-        <text x="320" y="50" text-anchor="middle" font-size="12" font-weight="700">ЦНС</text>
-        <text x="370" y="50" text-anchor="middle" font-size="14" fill="#2e7d32">→</text>
-        <rect x="382" y="22" width="118" height="46" rx="8" fill="#ffffff" stroke="#2e7d32"/>
-        <text x="441" y="42" text-anchor="middle" font-size="11" font-weight="700">Двигат.</text>
-        <text x="441" y="57" text-anchor="middle" font-size="11">нейрон</text>
-        <text x="512" y="50" text-anchor="middle" font-size="14" fill="#2e7d32">→</text>
-        <rect x="524" y="22" width="106" height="46" rx="8" fill="#e8f5e9" stroke="#2e7d32"/>
-        <text x="577" y="42" text-anchor="middle" font-size="11" font-weight="700">Рабочий</text>
-        <text x="577" y="57" text-anchor="middle" font-size="11">орган</text>
-      </svg>
-      <h4>Пищеварение, кровь, выделение</h4>
-      <p><strong>ЖКТ:</strong> рот (амилаза расщепляет крахмал) → желудок (пепсин, белки) → тонкая кишка (основное переваривание и всасывание ворсинками). <strong>Нефрон</strong> — единица почки (фильтрация в капсуле, реабсорбция в канальце). <strong>Кровь:</strong> эритроциты (O₂), лейкоциты (иммунитет), тромбоциты (свёртывание).</p>
-    `,
-    part1: [
-      { q: "Какой тип ткани образует железы внутренней секреции?", options: ["Соединительная", "Эпителиальная", "Мышечная", "Нервная"], correct: 1, exp: "Железы образованы эпителиальной тканью." },
-      { q: "В каком отделе пищеварительной системы начинается расщепление белков?", options: ["Ротовая полость", "Желудок", "Толстая кишка", "Печень"], correct: 1, exp: "Белки расщепляются пепсином в желудке." },
-      { q: "Газообмен в лёгких происходит в:", options: ["Бронхах", "Трахее", "Альвеолах", "Плевре"], correct: 2, exp: "Альвеолы — пузырьки, оплетённые капиллярами, где идёт газообмен." },
-      { q: "Структурная и функциональная единица почки:", options: ["Нейрон", "Нефрон", "Альвеола", "Миофибрилла"], correct: 1, exp: "Нефрон включает капсулу и каналец." },
-      { q: "Какой форменный элемент крови обеспечивает иммунитет?", options: ["Эритроцит", "Тромбоцит", "Лейкоцит", "Плазма"], correct: 2, exp: "Лейкоциты участвуют в иммунных реакциях." },
-      { q: "Гормон инсулин вырабатывается:", options: ["Щитовидной железой", "Поджелудочной железой", "Надпочечниками", "Гипофизом"], correct: 1, exp: "Инсулин синтезируют бета-клетки поджелудочной железы." },
-      { q: "Сколько камер в сердце человека?", options: ["2", "3", "4", "5"], correct: 2, exp: "Сердце человека четырёхкамерное: 2 предсердия и 2 желудочка." },
-      { q: "Рефлекторная дуга начинается с:", options: ["Двигательного нейрона", "Рецептора", "Вставочного нейрона", "Рабочего органа"], correct: 1, exp: "Сигнал начинается с рецептора, затем чувствительный нейрон и т.д." },
-      { q: "Где происходит всасывание основной массы питательных веществ?", options: ["В желудке", "В тонкой кишке", "В толстой кишке", "В пищеводе"], correct: 1, exp: "Основное всасывание — ворсинки тонкой кишки." },
-      { q: "Какой отдел мозга отвечает за координацию движений и равновесие?", options: ["Большие полушария", "Мозжечок", "Продолговатый мозг", "Гипоталамус"], correct: 1, exp: "Мозжечок координирует движения и равновесие." }
-    ],
-    part2: [
-      { q: "Объясните, почему артерии имеют толстые стенки, а вены — клапаны.", answer: "Артерии несут кровь от сердца под высоким давлением, поэтому имеют толстую мышечную стенку. В венах давление низкое, кровь движется против силы тяжести, поэтому клапаны препятствуют обратному току." },
-      { q: "Назовите не менее трёх функций печени.", answer: "1) Барьерная (обезвреживание веществ). 2) Участие в пищеварении (выработка желчи). 3) Запасание гликогена. 4) Синтез белков плазмы крови. 5) Поддержание постоянства внутренней среды." }
-    ]
-  },
-  {
-    id: "genetics",
-    title: "Генетика",
-    desc: "Законы Менделя, скрещивание, изменчивость",
-    theory: `
-      <h4>Законы Менделя и скрещивание</h4>
-      <p>Моногибридное скрещивание гетерозигот (Aa × Aa) при полном доминировании даёт 3:1 по фенотипу и 1:2:1 по генотипу. Анализирующее скрещивание (Aa × aa) выявляет генотип доминантной особи (1:1). Дигибридное (AaBb × AaBb) при независимом наследовании даёт 9:3:3:1.</p>
-      <svg class="svg-scheme" viewBox="0 0 640 120" role="img" aria-label="Схема моногибридного скрещивания">
-        <rect x="12" y="20" width="160" height="80" rx="10" fill="#e8f5e9" stroke="#2e7d32"/>
-        <text x="92" y="54" text-anchor="middle" font-size="14" font-weight="700" fill="#1b5e20">P: Aa × Aa</text>
-        <text x="92" y="78" text-anchor="middle" font-size="12" fill="#374151">Гаметы: A, a</text>
-        <line x1="172" y1="60" x2="232" y2="60" stroke="#2e7d32" stroke-width="2.5"/>
-        <polygon points="232,54 246,60 232,66" fill="#2e7d32"/>
-        <rect x="246" y="20" width="380" height="80" rx="10" fill="#ffffff" stroke="#2e7d32"/>
-        <text x="436" y="52" text-anchor="middle" font-size="14" font-weight="700" fill="#1b5e20">F2: фенотип 3 : 1 (A_ и aa)</text>
-        <text x="436" y="78" text-anchor="middle" font-size="12" fill="#374151">генотип 1 AA : 2 Aa : 1 aa</text>
-      </svg>
-      <h4>Сцепленное наследование и изменчивость</h4>
-      <p>Гены в одной хромосоме наследуются сцепленно (закон Моргана); кроссинговер нарушает сцепление. Модификационная изменчивость ненаследственна (норма реакции), мутационная затрагивает ДНК/хромосомы/кариотип.</p>
-    `,
-    part1: [
-      { q: "Расщепление по фенотипу 3:1 во втором поколении характерно для:", options: ["Анализирующего скрещивания", "Моногибридного скрещивания гетерозигот", "Дигибридного скрещивания", "Сцепленного наследования"], correct: 1, exp: "При скрещивании гетерозигот Aa × Aa получаем 3A_:1aa." },
-      { q: "Каким будет потомство при скрещивании AA × aa?", options: ["Все aa", "Все Aa", "1:1", "3:1"], correct: 1, exp: "Все потомки F1 гетерозиготны Aa." },
-      { q: "Гены, расположенные в одной хромосоме, наследуются:", options: ["Независимо", "Сцепленно", "Только через кроссинговер", "Не наследуются"], correct: 1, exp: "Это сцепленное наследование по Моргану." },
-      { q: "Какой тип изменчивости не передаётся по наследству?", options: ["Генная мутация", "Хромосомная мутация", "Модификационная", "Геномная мутация"], correct: 2, exp: "Модификационная изменчивость — ненаследственная, в пределах нормы реакции." },
-      { q: "Полиплоидия — это:", options: ["Изменение одного нуклеотида", "Кратное увеличение числа хромосом", "Потеря участка хромосомы", "Обмен участками хромососом"], correct: 1, exp: "Полиплоидия — геномная мутация, кратное увеличение набора хромосом." },
-      { q: "При скрещивании Aa × aa расщепление по фенотипу:", options: ["1:1", "3:1", "9:3:3:1", "Все одинаковы"], correct: 0, exp: "Это анализирующее скрещивание, даёт 50% Aa и 50% aa." },
-      { q: "Генотип особи с рецессивным признаком:", options: ["AA", "Aa", "aa", "A_"], correct: 2, exp: "Рецессивный признак проявляется только у гомозиготы aa." },
-      { q: "Дигибридное скрещивание гетерозигот даёт расщепление:", options: ["3:1", "1:2:1", "9:3:3:1", "1:1:1:1"], correct: 2, exp: "При независимом наследовании — 9:3:3:1." },
-      { q: "Кроссинговер происходит в:", options: ["Интерфазе", "Профазе I мейоза", "Анафазе II мейоза", "Митозе"], correct: 1, exp: "Кроссинговер — обмен участками гомологичных хромосом в профазе I мейоза." },
-      { q: "Норма реакции — это:", options: ["Пределы модификационной изменчивости", "Число мутаций", "Набор генов", "Тип скрещивания"], correct: 0, exp: "Норма реакции задаёт пределы ненаследственной изменчивости." }
-    ],
-    part2: [
-      { q: "У человека карие глаза (A) доминируют над голубыми (a). Кареглазый мужчина женился на голубоглазой женщине, и у них родился голубоглазый ребёнок. Определите генотипы родителей и вероятность рождения кареглазого ребёнка.", answer: "Женщина aa (голубые глаза). Поскольку родился голубоглазый ребёнок aa, мужчина гетерозиготен — Aa. Скрещивание Aa × aa даёт 50% Aa (карие) и 50% aa (голубые). Вероятность кареглазого ребёнка — 50%." },
-      { q: "Объясните, чем отличаются генные и хромосомные мутации.", answer: "Генные мутации — изменения последовательности нуклеотидов в пределах одного гена (замена, вставка, выпадение). Хромосомные — изменения структуры хромосом (делеция, дупликация, инверсия, транслокация), затрагивающие участки с несколькими генами." }
-    ]
-  },
-  {
-    id: "evolution",
-    title: "Эволюция",
-    desc: "Доказательства, СТЭ, отбор, антропогенез",
-    theory: `
-      <h4>Формы естественного отбора</h4>
-      <table>
-        <tr><th>Форма</th><th>Условия среды</th><th>Результат</th></tr>
-        <tr><td>Движущий</td><td>Постепенно меняются</td><td>Сдвиг среднего значения признака в одну сторону</td></tr>
-        <tr><td>Стабилизирующий</td><td>Постоянные</td><td>Сохранение среднего значения, сужение нормы реакции</td></tr>
-        <tr><td>Дизруптивный (разрывающий)</td><td>Неоднородные</td><td>Преимущество крайних форм, гибель промежуточных</td></tr>
-      </table>
-      <h4>Направления эволюции (Северцов)</h4>
-      <svg class="svg-scheme" viewBox="0 0 640 104" role="img" aria-label="Направления эволюции">
-        <rect x="14" y="18" width="190" height="68" rx="10" fill="#e8f5e9" stroke="#2e7d32"/>
-        <text x="109" y="45" text-anchor="middle" font-size="13" font-weight="700" fill="#1b5e20">Ароморфоз</text>
-        <text x="109" y="66" text-anchor="middle" font-size="11" fill="#374151">Подъём уровня организации</text>
-        <rect x="225" y="18" width="190" height="68" rx="10" fill="#ffffff" stroke="#2e7d32"/>
-        <text x="320" y="45" text-anchor="middle" font-size="13" font-weight="700" fill="#1b5e20">Идиоадаптация</text>
-        <text x="320" y="66" text-anchor="middle" font-size="11" fill="#374151">Частные приспособления</text>
-        <rect x="436" y="18" width="190" height="68" rx="10" fill="#ffffff" stroke="#2e7d32"/>
-        <text x="531" y="45" text-anchor="middle" font-size="13" font-weight="700" fill="#1b5e20">Общая дегенерация</text>
-        <text x="531" y="66" text-anchor="middle" font-size="11" fill="#374151">Упрощение (паразиты)</text>
-      </svg>
-      <h4>Гомологичные и аналогичные органы</h4>
-      <p><strong>Гомологичные</strong> имеют общее происхождение и сходный план строения (дивергенция): крыло птицы и ласт кита. <strong>Аналогичные</strong> выполняют сходную функцию, но имеют разное происхождение (конвергенция): крыло бабочки и крыло птицы.</p>
-    `,
-    part1: [
-      { q: "Элементарная единица эволюции:", options: ["Особь", "Популяция", "Вид", "Биоценоз"], correct: 1, exp: "Эволюционные изменения происходят на уровне популяции." },
-      { q: "Рудименты — это:", options: ["Органы, похожие у разных видов", "Недоразвитые органы, утратившие функцию", "Появившиеся заново признаки", "Атавизмы"], correct: 1, exp: "Рудименты — остатки органов предков, утратившие значение." },
-      { q: "Какая форма отбора поддерживает среднее значение признака?", options: ["Движущий", "Стабилизирующий", "Дизруптивный", "Искусственный"], correct: 1, exp: "Стабилизирующий отбор действует в постоянных условиях." },
-      { q: "Ароморфоз — это:", options: ["Мелкое приспособление", "Крупное прогрессивное изменение уровня организации", "Упрощение строения", "Вымирание вида"], correct: 1, exp: "Ароморфоз повышает общий уровень организации (например, четырёхкамерное сердце)." },
-      { q: "Гомологичные органы — это:", options: ["Крыло птицы и крыло бабочки", "Передняя конечность лошади и крыло птицы", "Жабры рыбы и трахеи насекомого", "Колючки кактуса и шипы розы"], correct: 1, exp: "Гомологичные органы имеют общее происхождение и сходное строение." },
-      { q: "Единица макроэволюции:", options: ["Популяция", "Вид", "Род", "Особь"], correct: 1, exp: "Макроэволюция — эволюция над видового уровня, от вида и выше." },
-      { q: "Движущая сила антропогенеза на ранних этапах:", options: ["Искусственный отбор", "Естественный отбор в борьбе за существование", "Половая изоляция", "Мутации без отбора"], correct: 1, exp: "На ранних стадиях действовал естественный отбор." },
-      { q: "Изоляция популяций приводит к:", options: ["Свободному скрещиванию", "Формированию вида", "Исчезновению мутаций", "Усилению панмиксии"], correct: 1, exp: "Изоляция нарушает свободное скрещивание, ведёт к видообразованию." },
-      { q: "Аналогичные органы возникают в результате:", options: ["Общего происхождения", "Конвергенции", "Дивергенции", "Кроссинговера"], correct: 1, exp: "Аналогичные органы — результат приспособления к сходным условиям (конвергенция)." },
-      { q: "К движущим силам эволюции по СТЭ не относят:", options: ["Мутационный процесс", "Изоляцию", "Естественный отбор", "Ламаркизм"], correct: 3, exp: "Ламаркизм — историческая концепция, не входит в СТЭ." }
-    ],
-    part2: [
-      { q: "Приведите не менее трёх доказательств животного происхождения человека.", answer: "1) Рудименты (аппендикс, копчик, ушные мышцы, волосяной покров). 2) Атавизмы (хвост, многососковость). 3) Сходство эмбрионов на ранних стадиях. 4) Общность строения скелета и органов с приматами." },
-      { q: "Объясните различие между биологическим и социальным факторами антропогенеза.", answer: "Биологические факторы (наследственность, изменчивость, борьба за существование, естественный отбор) действовали на ранних этапах. Социальные (труд, речь, мышление, общество, воспитание) приобрели ведущую роль на поздних этапах." }
-    ]
-  },
-  {
-    id: "ecology",
-    title: "Экология",
-    desc: "Факторы среды, экосистемы, цепи питания, биосфера",
-    theory: `
-      <h4>Экосистемы и правило 10%</h4>
-      <p>Продуценты создают органику, консументы потребляют, редуценты разлагают до минеральных веществ. На следующий трофический уровень переходит около 10% энергии.</p>
-      <svg class="svg-scheme" viewBox="0 0 640 86" role="img" aria-label="Схема переноса энергии по цепи питания">
-        <rect x="12" y="18" width="130" height="50" rx="8" fill="#e8f5e9" stroke="#2e7d32"/>
-        <text x="77" y="48" text-anchor="middle" font-size="12" font-weight="700">Продуценты</text>
-        <text x="200" y="48" text-anchor="middle" font-size="12" fill="#2e7d32">→ 10% →</text>
-        <rect x="255" y="18" width="135" height="50" rx="8" fill="#ffffff" stroke="#2e7d32"/>
-        <text x="322" y="48" text-anchor="middle" font-size="12" font-weight="700">Консументы I</text>
-        <text x="435" y="48" text-anchor="middle" font-size="12" fill="#2e7d32">→ 10% →</text>
-        <rect x="485" y="18" width="143" height="50" rx="8" fill="#ffffff" stroke="#2e7d32"/>
-        <text x="556" y="48" text-anchor="middle" font-size="12" font-weight="700">Консументы II</text>
-      </svg>
-    `,
-    part1: [
-      { q: "К абиотическим факторам относится:", options: ["Паразитизм", "Температура", "Вырубка лесов", "Конкуренция"], correct: 1, exp: "Температура — фактор неживой природы." },
-      { q: "Продуценты в экосистеме — это:", options: ["Грибы", "Растения и цианобактерии", "Травоядные животные", "Бактерии-редуценты"], correct: 1, exp: "Продуценты синтезируют органику из неорганической." },
-      { q: "Правило 10% гласит, что на следующий уровень переходит:", options: ["10% энергии", "90% энергии", "50% энергии", "100% энергии"], correct: 0, exp: "Около 10% энергии переходит на следующий трофический уровень." },
-      { q: "Редуценты — это:", options: ["Растения", "Бактерии и грибы", "Хищники", "Травоядные"], correct: 1, exp: "Редуценты разлагают органические остатки до неорганических." },
-      { q: "Автотрофный способ питания характерен для:", options: ["Волка", "Дуба", "Гриба-трутовика", "Аскариды"], correct: 1, exp: "Дуб — фотоавтотроф." },
-      { q: "Экологическая сукцессия — это:", options: ["Смена одного биоценоза другим", "Круговорот воды", "Рост популяции", "Миграция птиц"], correct: 0, exp: "Сукцессия — последовательная смена сообществ." },
-      { q: "Биосфера — это:", options: ["Только водная оболочка", "Оболочка Земли с живыми организмами", "Атмосфера", "Литосфера"], correct: 1, exp: "Понятие ввёл В. И. Вернадский." },
-      { q: "Цепь питания: трава → кузнечик → лягушка → уж. Кто здесь консумент II порядка?", options: ["Трава", "Кузнечик", "Лягушка", "Уж"], correct: 2, exp: "Кузнечик — консумент I порядка, лягушка — II порядка, уж — III порядка." },
-      { q: "Какой тип биотических отношений обозначают как (+ / -)?", options: ["Мутуализм", "Хищничество", "Комменсализм", "Нейтрализм"], correct: 1, exp: "При хищничестве один вид получает выгоду (+), другой погибает (-)." },
-      { q: "Главная функция заповедников:", options: ["Туризм и охота", "Сохранение эталонных природных комплексов и видов", "Заготовка древесины", "Сельскохозяйственный выпас"], correct: 1, exp: "Заповедники полностью изъяты из хозяйственного использования для охраны природы." }
-    ],
-    part2: [
-      { q: "На пастбищной цепи питания продуценты накопили 10 000 кДж энергии. Сколько энергии (по правилу 10%) перейдёт на уровень консументов III порядка?", answer: "Продуценты: 10 000 кДж → консументы I порядка: 1 000 кДж → консументы II порядка: 100 кДж → консументы III порядка: 10 кДж." },
-      { q: "Объясните, почему в экосистемах редко бывает более 4–5 звеньев цепи питания.", answer: "На каждом трофическом уровне большая часть энергии расходуется на дыхание, теплообмен и не полностью усваивается, поэтому на следующий уровень переходит лишь около 10% энергии. На 5–6-м звене её уже недостаточно для поддержания популяции." }
-    ]
-  },
-  {
-    id: "general",
-    title: "Общая биология",
-    desc: "Цитология, метаболизм, деление клетки, молекулярная биология",
-    theory: `
-      <h4>Матричные процессы клетки</h4>
-      <svg class="svg-scheme" viewBox="0 0 640 96" role="img" aria-label="Центральная догма молекулярной биологии">
-        <rect x="20" y="22" width="120" height="52" rx="10" fill="#e8f5e9" stroke="#2e7d32"/>
-        <text x="80" y="53" text-anchor="middle" font-size="14" font-weight="700" fill="#1b5e20">ДНК</text>
-        <text x="200" y="42" text-anchor="middle" font-size="11" fill="#2e7d32">транскрипция</text>
-        <line x1="140" y1="48" x2="250" y2="48" stroke="#2e7d32" stroke-width="2"/>
-        <polygon points="250,43 262,48 250,53" fill="#2e7d32"/>
-        <rect x="262" y="22" width="120" height="52" rx="10" fill="#ffffff" stroke="#2e7d32"/>
-        <text x="322" y="53" text-anchor="middle" font-size="14" font-weight="700" fill="#1b5e20">иРНК</text>
-        <text x="442" y="42" text-anchor="middle" font-size="11" fill="#2e7d32">трансляция</text>
-        <line x1="382" y1="48" x2="492" y2="48" stroke="#2e7d32" stroke-width="2"/>
-        <polygon points="492,43 504,48 492,53" fill="#2e7d32"/>
-        <rect x="504" y="22" width="116" height="52" rx="10" fill="#e8f5e9" stroke="#2e7d32"/>
-        <text x="562" y="53" text-anchor="middle" font-size="14" font-weight="700" fill="#1b5e20">Белок</text>
-      </svg>
-      <h4>Сравнение митоза и мейоза</h4>
-      <table>
-        <tr><th>Признак</th><th>Митоз</th><th>Мейоз</th></tr>
-        <tr><td>Число делений</td><td>1</td><td>2 (I редукционное, II эквационное)</td></tr>
-        <tr><td>Кроссинговер</td><td>Нет</td><td>Да (профаза I)</td></tr>
-        <tr><td>Результат</td><td>2 клетки (2n)</td><td>4 клетки (n)</td></tr>
-        <tr><td>Значение</td><td>Рост, регенерация, бесполое размножение</td><td>Образование гамет, комбинативная изменчивость</td></tr>
-      </table>
-      <h4>Энергетический обмен (клеточное дыхание)</h4>
-      <p>1) Подготовительный (лизосомы/ЖКТ): распад полимеров до мономеров, энергия в виде тепла. 2) Бескислородный — <strong>гликолиз</strong> (цитоплазма): 1 глюкоза → 2 ПВК + <strong>2 АТФ</strong>. 3) Кислородный (митохондрии, цикл Кребса и дыхательная цепь): → CO₂ + H₂O + <strong>36 АТФ</strong> (всего 38 АТФ).</p>
-    `,
-    part1: [
-      { q: "Какой азотистое основание входит в состав РНК, но отсутствует в ДНК?", options: ["Аденин", "Гуанин", "Урацил", "Цитозин"], correct: 2, exp: "В РНК вместо тимина (Т) содержится урацил (У)." },
-      { q: "Где происходит световая фаза фотосинтеза?", options: ["В строме хлоропласта", "На мембранах тилакоидов (гранах)", "В матриксе митохондрии", "В цитоплазме"], correct: 1, exp: "Световая фаза идёт на тилакоидных мембранах с выделением O2 и синтезом АТФ/НАДФ·H." },
-      { q: "Конечный продукт бескислородного этапа энергетического обмена (гликолиза):", options: ["Углекислый газ и вода", "Пировиноградная кислота (молочная кислота) и 2 АТФ", "Глюкоза", "Крахмал"], correct: 1, exp: "В цитоплазме из глюкозы образуются 2 молекулы ПВК и 2 АТФ." },
-      { q: "Какой органоид осуществляет упаковку и модификацию белков?", options: ["Лизосома", "Аппарат Гольджи", "Центросома", "Вакуоль"], correct: 1, exp: "Аппарат Гольджи сортирует, модифицирует и упаковывает вещества в пузырьки." },
-      { q: "В какую фазу митоза хромосомы выстраиваются по экватору клетки?", options: ["Профаза", "Метафаза", "Анафаза", "Телофаза"], correct: 1, exp: "В метафазе формируется метафазная пластинка по экватору." },
-      { q: "Процесс синтеза иРНК по матрице ДНК называется:", options: ["Репликация", "Транскрипция", "Трансляция", "Репарация"], correct: 1, exp: "Транскрипция — переписывание генетической информации с ДНК на РНК." },
-      { q: "К прокариотам относятся:", options: ["Дрожжи", "Цианобактерии", "Амёбы", "Хламидомонада"], correct: 1, exp: "Цианобактерии (сине-зелёные водоросли) — безъядерные прокариоты." },
-      { q: "Какой фермент раскручивает и достраивает цепь ДНК при репликации?", options: ["Амилаза", "ДНК-полимераза", "Пепсин", "Липаза"], correct: 1, exp: "ДНК-полимераза синтезирует новую цепь ДНК комплементарно матрице." },
-      { q: "В результате мейоза из одной диплоидной клетки образуются:", options: ["2 диплоидные", "4 гаплоидные", "2 гаплоидные", "4 диплоидные"], correct: 1, exp: "Мейоз даёт 4 клетки с уменьшенным вдвое (n) набором хромосом." },
-      { q: "Какой компонент рибосомы считывает кодон иРНК и приносит аминокислоту?", options: ["рРНК", "тРНК", "ДНК", "Липид"], correct: 1, exp: "Транспортная РНК (тРНК) имеет антикодон и несёт соответствующую аминокислоту." }
-    ],
-    part2: [
-      { q: "Сравните митоз и мейоз по трём признакам: число делений, набор хромосом дочерних клеток и биологическое значение.", answer: "1) Число делений: митоз — 1, мейоз — 2. 2) Набор хромосом: при митозе сохраняется (2n → 2n), при мейозе редуцируется вдвое (2n → n). 3) Значение: митоз обеспечивает рост, регенерацию и бесполое размножение; мейоз — образование гамет и комбинативную изменчивость." },
-      { q: "По цепи ДНК 3'-ТАЦ-ГГТ-АТЦ-5' постройте иРНК и определите последовательность аминокислот по принципу комплементарности.", answer: "иРНК (5'→3'): 5'-АУГ-ЦЦА-УАГ-3'. Кодон АУГ кодирует Мет (старт), ЦЦА — Про; триплет УАГ — стоп-кодон (терминация синтеза белка)." }
-    ]
-  }
-];
-
-// ====== СОСТОЯНИЕ И ЛОГИКА ======
-function createEmptyState() {
-  const sections = {};
-  for (const s of SECTIONS) {
-    sections[s.id] = {
-      answers: {},
-      checked: false,
-      correctCount: 0,
-      part2Text: ["", ""],
-      part2Shown: [false, false],
-      remainingSec: TIMER_SECONDS,
-      spentSec: 0,
-      expired: false
-    };
-  }
-  return { sections };
-}
-
-function loadState() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return createEmptyState();
-    const parsed = JSON.parse(raw);
-    const fresh = createEmptyState();
-    for (const s of SECTIONS) {
-      const saved = parsed?.sections?.[s.id];
-      if (saved) {
-        fresh.sections[s.id] = {
-          answers: saved.answers || {},
-          checked: Boolean(saved.checked),
-          correctCount: Number(saved.correctCount) || 0,
-          part2Text: Array.isArray(saved.part2Text) ? [saved.part2Text[0] || "", saved.part2Text[1] || ""] : ["", ""],
-          part2Shown: Array.isArray(saved.part2Shown) ? [Boolean(saved.part2Shown[0]), Boolean(saved.part2Shown[1])] : [false, false],
-          remainingSec: typeof saved.remainingSec === "number" ? Math.max(0, saved.remainingSec) : TIMER_SECONDS,
-          spentSec: typeof saved.spentSec === "number" ? Math.max(0, saved.spentSec) : 0,
-          expired: Boolean(saved.expired)
-        };
-      }
-    }
-    return fresh;
-  } catch {
-    return createEmptyState();
-  }
-}
-
-let state = loadState();
-let currentSectionId = null;
-let timerInterval = null;
-let onlyMistakes = false;
-
-function saveState() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  } catch {}
-}
-
-function showToast(msg) {
-  const el = document.getElementById("toast");
-  el.textContent = msg;
-  el.classList.add("show");
-  clearTimeout(showToast._t);
-  showToast._t = setTimeout(() => el.classList.remove("show"), 3200);
-}
-
-function formatTime(sec) {
-  const s = Math.max(0, Math.floor(sec));
-  const m = String(Math.floor(s / 60)).padStart(2, "0");
-  const r = String(s % 60).padStart(2, "0");
-  return `${m}:${r}`;
-}
-
-function getSection(id) {
-  return SECTIONS.find(s => s.id === id);
-}
-
-function updateOverallSummary() {
-  let totalCorrect = 0;
-  let totalQuestions = 0;
-  for (const s of SECTIONS) {
-    totalQuestions += s.part1.length;
-    totalCorrect += state.sections[s.id].correctCount;
-  }
-  const pct = totalQuestions ? Math.round((totalCorrect / totalQuestions) * 100) : 0;
-  document.getElementById("overall-summary").textContent =
-    `Верных ответов в части 1: ${totalCorrect} из ${totalQuestions} (${pct}%)`;
-  document.getElementById("overall-bar").style.width = `${pct}%`;
-}
-
-function renderCatalog() {
-  const grid = document.getElementById("catalog-grid");
-  grid.innerHTML = "";
-  for (const s of SECTIONS) {
-    const st = state.sections[s.id];
-    const card = document.createElement("div");
-    card.className = "section-card";
-    card.tabIndex = 0;
-    card.role = "button";
-    card.onclick = () => openSection(s.id);
-    card.onkeydown = (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        openSection(s.id);
-      }
-    };
-    card.innerHTML = `
-      <div>
-        <h3>${s.title}</h3>
-        <p>${s.desc}</p>
-      </div>
-      <div>
-        <span class="badge">Часть 1: ${st.correctCount}/${s.part1.length} · Потрачено: ${formatTime(st.spentSec)}</span>
-      </div>
-    `;
-    grid.appendChild(card);
-  }
-  updateOverallSummary();
-}
-
-function showCatalog() {
-  pauseTimer();
-  onlyMistakes = false;
-  currentSectionId = null;
-  document.getElementById("section-view").classList.add("hidden");
-  document.getElementById("catalog-view").classList.remove("hidden");
-  document.getElementById("subtitle").textContent = "Каталог тренажёров для 10–11 классов";
-  renderCatalog();
-}
-
-function openSection(id) {
-  pauseTimer();
-  onlyMistakes = false;
-  currentSectionId = id;
-  const s = getSection(id);
-  document.getElementById("catalog-view").classList.add("hidden");
-  document.getElementById("section-view").classList.remove("hidden");
-  document.getElementById("subtitle").textContent = `Раздел: ${s.title}`;
-  document.getElementById("sec-title").textContent = s.title;
-  document.getElementById("sec-desc").textContent = s.desc;
-  document.getElementById("theory-box").innerHTML = s.theory;
-
-  renderPart1();
-  renderPart2();
-  updateSectionStats();
-}
-
-function updateSectionStats() {
-  const s = getSection(currentSectionId);
-  const st = state.sections[currentSectionId];
-  const part2Done = st.part2Text.filter(t => t.trim().length > 0).length;
-
-  document.getElementById("stat-part1").textContent = `${st.correctCount} / ${s.part1.length}`;
-  document.getElementById("stat-timer").textContent = formatTime(st.remainingSec);
-  document.getElementById("stat-spent").textContent = formatTime(st.spentSec);
-  document.getElementById("stat-part2").textContent = `${part2Done} / ${s.part2.length}`;
-
-  const startBtn = document.getElementById("timer-start-btn");
-  startBtn.disabled = st.expired || Boolean(timerInterval);
-  startBtn.textContent = st.expired ? "Время вышло" : (timerInterval ? "Идёт тренировка" : "Начать тренировку");
-  document.getElementById("check-all-btn").disabled = st.expired;
-
-  const mistakesBtn = document.getElementById("mistakes-btn");
-  mistakesBtn.classList.toggle("btn-active", onlyMistakes);
-}
-
-function toggleMistakesFilter() {
-  onlyMistakes = !onlyMistakes;
-  renderPart1();
-  updateSectionStats();
-  showToast(onlyMistakes ? "Показаны ошибки и не отвеченные вопросы" : "Показаны все вопросы");
-}
-
-function renderPart1() {
-  const s = getSection(currentSectionId);
-  const st = state.sections[currentSectionId];
-  const box = document.getElementById("part1-box");
-  box.innerHTML = "";
-
-  const indices = s.part1
-    .map((item, qi) => ({ item, qi }))
-    .filter(({ item, qi }) => {
-      if (!onlyMistakes) return true;
-      const chosen = st.answers[qi];
-      return chosen === undefined || (st.checked && chosen !== item.correct);
-    });
-
-  if (indices.length === 0) {
-    box.innerHTML = `<p class="subtitle">Ошибок и пропусков в этом разделе нет.</p>`;
-    return;
-  }
-
-  indices.forEach(({ item, qi }) => {
-    const qDiv = document.createElement("div");
-    qDiv.className = "question";
-
-    const qText = document.createElement("div");
-    qText.className = "q-text";
-    qText.textContent = `${qi + 1}. ${item.q}`;
-    qDiv.appendChild(qText);
-
-    const opts = document.createElement("div");
-    opts.className = "options";
-    const chosen = st.answers[qi];
-
-    item.options.forEach((opt, oi) => {
-      const lbl = document.createElement("label");
-      if (st.checked) {
-        if (oi === item.correct) lbl.classList.add("correct");
-        else if (chosen === oi) lbl.classList.add("wrong");
-      }
-      const radio = document.createElement("input");
-      radio.type = "radio";
-      radio.name = `q_${currentSectionId}_${qi}`;
-      radio.checked = chosen === oi;
-      radio.disabled = st.expired;
-      radio.onchange = () => {
-        st.answers[qi] = oi;
-        saveState();
-        updateSectionStats();
-      };
-      lbl.appendChild(radio);
-      lbl.appendChild(document.createTextNode(opt));
-      opts.appendChild(lbl);
-    });
-    qDiv.appendChild(opts);
-
-    const exp = document.createElement("div");
-    exp.className = "explanation" + (st.checked ? " show" : "");
-    exp.textContent = `Пояснение: ${item.exp}`;
-    qDiv.appendChild(exp);
-
-    box.appendChild(qDiv);
-  });
-}
-
-function checkAllPart1() {
-  const s = getSection(currentSectionId);
-  const st = state.sections[currentSectionId];
-  let correct = 0;
-  s.part1.forEach((item, qi) => {
-    if (st.answers[qi] === item.correct) correct++;
-  });
-  st.checked = true;
-  st.correctCount = correct;
-  saveState();
-  renderPart1();
-  updateSectionStats();
-  showToast(`Верно: ${correct} из ${s.part1.length}`);
-}
-
-function renderPart2() {
-  const s = getSection(currentSectionId);
-  const st = state.sections[currentSectionId];
-  const box = document.getElementById("part2-box");
-  box.innerHTML = "";
-
-  s.part2.forEach((item, idx) => {
-    const wrap = document.createElement("div");
-    wrap.className = "question";
-
-    const title = document.createElement("div");
-    title.className = "q-text";
-    title.textContent = `${idx + 1}. ${item.q}`;
-    wrap.appendChild(title);
-
-    const ta = document.createElement("textarea");
-    ta.placeholder = "Введите развёрнутый ответ...";
-    ta.value = st.part2Text[idx] || "";
-    ta.disabled = st.expired;
-
-    const btn = document.createElement("button");
-    btn.className = "btn btn-primary";
-    btn.type = "button";
-    btn.textContent = "Показать эталонный ответ";
-
-    const ref = document.createElement("div");
-    ref.className = "ref-answer" + (st.part2Shown[idx] ? " show" : "");
-    ref.textContent = item.answer;
-
-    const syncBtn = () => {
-      btn.disabled = ta.value.trim().length === 0 && !st.part2Shown[idx];
-    };
-    syncBtn();
-
-    ta.oninput = () => {
-      st.part2Text[idx] = ta.value;
-      saveState();
-      syncBtn();
-      updateSectionStats();
-    };
-    btn.onclick = () => {
-      if (ta.value.trim().length === 0) return;
-      st.part2Shown[idx] = true;
-      ref.classList.add("show");
-      saveState();
-    };
-
-    wrap.appendChild(ta);
-    wrap.appendChild(btn);
-    wrap.appendChild(ref);
-    box.appendChild(wrap);
-  });
-}
-
-function startTimer() {
-  if (!currentSectionId || timerInterval) return;
-  const st = state.sections[currentSectionId];
-  if (st.expired) return;
-
-  timerInterval = setInterval(() => {
-    if (st.remainingSec > 0) {
-      st.remainingSec -= 1;
-      st.spentSec += 1;
-      saveState();
-      updateSectionStats();
-    }
-    if (st.remainingSec <= 0) {
-      pauseTimer();
-      st.expired = true;
-      checkAllPart1();
-      renderPart2();
-      saveState();
-      updateSectionStats();
-      showToast("Время вышло! Ответы проверены, ввод заблокирован.");
-    }
-  }, 1000);
-  updateSectionStats();
-}
-
-function pauseTimer() {
-  clearInterval(timerInterval);
-  timerInterval = null;
-  if (currentSectionId) updateSectionStats();
-}
-
-function resetTimer() {
-  if (!currentSectionId) return;
-  pauseTimer();
-  const st = state.sections[currentSectionId];
-  st.remainingSec = TIMER_SECONDS;
-  st.spentSec = 0;
-  st.expired = false;
-  saveState();
-  renderPart1();
-  renderPart2();
-  updateSectionStats();
-  showToast("Таймер сброшен");
-}
-
-function resetCurrentSection() {
-  if (!currentSectionId) return;
-  pauseTimer();
-  onlyMistakes = false;
-  state.sections[currentSectionId] = createEmptyState().sections[currentSectionId];
-  saveState();
-  renderPart1();
-  renderPart2();
-  updateSectionStats();
-  showToast("Раздел сброшен");
-}
-
-function resetAll() {
-  pauseTimer();
-  state = createEmptyState();
-  localStorage.removeItem(STORAGE_KEY);
-  renderCatalog();
-  showToast("Весь прогресс сброшен");
-}
-
-function buildReportText(sectionId = null) {
-  const lines = ["Отчёт по подготовке к ЕГЭ по биологии"];
-  const list = sectionId ? SECTIONS.filter(s => s.id === sectionId) : SECTIONS;
-  for (const s of list) {
-    const st = state.sections[s.id];
-    const p2 = st.part2Text.filter(t => t.trim().length > 0).length;
-    lines.push(
-      `${s.title}: часть 1 — ${st.correctCount}/${s.part1.length}, часть 2 — ${p2}/${s.part2.length}, потрачено — ${formatTime(st.spentSec)}`
-    );
-  }
-  return lines.join("\n");
-}
-
-async function openReportModal(sectionId = null) {
-  const text = buildReportText(sectionId);
-  document.getElementById("report-text").textContent = text;
-  document.getElementById("mailto-link").href =
-    `mailto:?subject=${encodeURIComponent("Отчёт ЕГЭ по биологии")}&body=${encodeURIComponent(text)}`;
-  document.getElementById("report-modal").classList.remove("hidden");
-  try {
-    await navigator.clipboard?.writeText(text);
-    showToast("Отчёт скопирован в буфер обмена");
-  } catch {}
-}
-
-async function copyReportOnly() {
-  const text = document.getElementById("report-text").textContent;
-  try {
-    await navigator.clipboard?.writeText(text);
-    showToast("Скопировано");
-  } catch {
-    showToast("Не удалось скопировать автоматически");
-  }
-}
-
-function closeReportModal() {
-  document.getElementById("report-modal").classList.add("hidden");
-}
-
-function exportProgress() {
-  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "bio_ege_progress.json";
-  a.click();
-  URL.revokeObjectURL(url);
-  showToast("Прогресс выгружен в JSON");
-}
-
-function importProgress(event) {
-  const file = event.target.files?.[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    try {
-      localStorage.setItem(STORAGE_KEY, String(reader.result));
-      state = loadState();
-      renderCatalog();
-      showToast("Прогресс загружен");
-    } catch {
-      showToast("Ошибка чтения файла");
-    }
-  };
-  reader.readAsText(file);
-  event.target.value = "";
-}
-
-renderCatalog();
-</script>
-</body>
-</html>
+  ]
+};
