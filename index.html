@@ -1,178 +1,700 @@
-const BIO_THEORY_PACK = {
-  version: "1.0",
-  storageKey: "bio_ege_platform_v1",
-  sections: [
-    {
-      id: "botany",
-      title: "Ботаника",
-      topics: [
-        {
-          id: "bot_tissues",
-          title: "Ткани растений",
-          summary: "Меристемы, покровные, проводящие, механические, основные и выделительные ткани.",
-          keyPoints: [
-            "Меристемы: верхушечные (рост в длину), боковые (камбий, феллоген), вставочные (основания междоузлий), раневые (каллюс).",
-            "Покровные: эпидерма/ризодерма (устьица), перидерма (пробка, феллоген, феллодерма), корка (ритидом).",
-            "Проводящие: ксилема (трахеиды, сосуды — мёртвые элементы) и флоэма (ситовидные трубки — живые безъядерные клетки при клетках-спутницах).",
-            "Механические: колленхима (живая, неравномерно утолщённые стенки) и склеренхима (волокна, склереиды)."
-          ],
-          traps: [
-            "Луб и древесина — комплексы тканей, а не одна клетка.",
-            "Пробка — часть перидермы, а корка (ритидом) — совокупность всех отмерших тканей поверх перидермы."
-          ],
-          svgSlot: "bot_tissues_svg"
-        },
-        {
-          id: "bot_organs_water",
-          title: "Корень, побег, лист и водный режим",
-          summary: "Зоны корня, метаморфозы побега и листа, восходящий и нисходящий транспорт.",
-          keyPoints: [
-            "Зоны корня: чехлик → деления → растяжения → всасывания → проведения (боковые корни закладываются эндогенно).",
-            "Водный режим: корневое давление + транспирация (сосущий ток, когезионно-адгезионная теория).",
-            "Флоэмный транспорт идёт от доноров к акцепторам по градиенту тургорного давления."
-          ],
-          traps: [
-            "Клубень картофеля — побег (глазки-почки, чечевички); корнеплод — главный корень + основание побега.",
-            "Гуттация — выделение капельно-жидкой воды через гидатоды, а не испарение через устьица."
-          ],
-          svgSlot: "bot_water_svg"
-        },
-        {
-          id: "bot_cycles_flower",
-          title: "Жизненные циклы, цветок, семя и плод",
-          summary: "Смена поколений (n ↔ 2n), двойное оплодотворение и классификация плодов.",
-          keyPoints: [
-            "У мхов доминирует гаметофит (n), у остальных высших растений — спорофит (2n).",
-            "Двойное оплодотворение у покрытосеменных: зигота (2n) + триплоидный эндосперм (3n); у голосеменных эндосперм гаплоидный (n).",
-            "Оплодотворение без воды (пыльцевая трубка) не отменяет опыление ветром, водой или животными."
-          ],
-          traps: [
-            "Боб (семена на створках) vs стручок (семена на ложной перегородке).",
-            "Зерновка (околоплодник сросся с кожурой) vs семянка (не сросся)."
-          ],
-          svgSlot: "bot_cycles_svg"
-        }
-      ]
-    },
-    {
-      id: "zoology_invert",
-      title: "Зоология беспозвоночных",
-      topics: [
-        {
-          id: "zoo_inv_overview",
-          title: "Типы беспозвоночных и усложнение систем",
-          summary: "Симметрия, зародышевые листки, полость тела и ключевые признаки типов.",
-          keyPoints: [
-            "Полость тела: паренхима (плоские) → первичная (круглые) → целом (кольчатые, моллюски, иглокожие) → миксоцель (членистоногие).",
-            "Выделение: протонефридии (пламенные клетки) vs метанефридии (нефростом) vs мальпигиевы сосуды."
-          ],
-          traps: [
-            "У цестод нет кишечника — всасывание идёт всей поверхностью тегумента.",
-            "У круглых червей нет кольцевых мышц; головоногие моллюски имеют фактически замкнутый кровоток."
-          ],
-          svgSlot: "zoo_invert_svg"
-        }
-      ]
-    },
-    {
-      id: "zoology_chord",
-      title: "Хордовые и позвоночные",
-      topics: [
-        {
-          id: "zoo_chord_classes",
-          title: "Сравнение классов позвоночных",
-          summary: "Покровы, дыхание, кровообращение, терморегуляция и амниотическое развитие.",
-          keyPoints: [
-            "Анамнии (рыбы, земноводные) vs амниоты (рептилии, птицы, млекопитающие).",
-            "Гомойотермия (птицы, млекопитающие): 4-камерное сердце, двойное дыхание у птиц, диафрагма и 3 слуховые косточки у млекопитающих."
-          ],
-          traps: [
-            "У крокодилов сохраняется возможность смешения крови через межаортальный проток.",
-            "Однопроходные — млекопитающие с яйцекладкой и клоакой, но выкармливают детёнышей молоком."
-          ],
-          svgSlot: "zoo_chord_svg"
-        }
-      ]
-    },
-    {
-      id: "anatomy",
-      title: "Анатомия и физиология человека",
-      topics: [
-        {
-          id: "anat_systems",
-          title: "Регуляция, транспорт, обмен и ВНД",
-          summary: "Нервная и эндокринная системы, кровь, кровообращение, дыхание, пищеварение и нефрон.",
-          keyPoints: [
-            "В малом круге лёгочные вены несут артериальную кровь, лёгочная артерия — венозную.",
-            "Нефрон: фильтрация в капсуле (первичная моча близка к плазме) → реабсорбция и секреция в канальцах."
-          ],
-          traps: [
-            "Желчь не содержит пищеварительных ферментов — она эмульгирует жиры.",
-            "Дыхательный центр в норме реагирует прежде всего на рост CO2 и сдвиг pH."
-          ],
-          svgSlot: "anat_systems_svg"
-        }
-      ]
-    },
-    {
-      id: "evolution",
-      title: "Эволюция",
-      topics: [
-        {
-          id: "evo_micro_macro",
-          title: "СТЭ, отбор, макроэволюция и антропогенез",
-          summary: "Элементарная единица, формы отбора, пути и направления эволюции.",
-          keyPoints: [
-            "Элементарная единица эволюции — популяция; формы отбора: движущий, стабилизирующий, дизруптивный.",
-            "Направления (Северцов): ароморфоз, идиоадаптация, общая дегенерация."
-          ],
-          traps: [
-            "Гомологичные органы (общий план/происхождение) vs аналогичные (сходная функция).",
-            "Рудименты есть у всех особей вида, атавизмы проявляются у отдельных особей."
-          ],
-          svgSlot: "evo_svg"
-        }
-      ]
-    },
-    {
-      id: "ecology",
-      title: "Экология",
-      topics: [
-        {
-          id: "eco_systems",
-          title: "Факторы, биоценозы, пирамиды и сукцессии",
-          summary: "Законы минимума и толерантности, трофические уровни, правило 10% и смена сообществ.",
-          keyPoints: [
-            "Функциональные группы: продуценты, консументы, редуценты.",
-            "Правило экологической пирамиды (Линдемана): на следующий уровень переходит в среднем около 10% энергии."
-          ],
-          traps: [
-            "Экологическая ниша ≠ местообитание; не все грибы и бактерии — редуценты.",
-            "Пирамида биомассы может быть перевёрнутой, пирамида энергии всегда сужается к вершине."
-          ],
-          svgSlot: "eco_svg"
-        }
-      ]
-    },
-    {
-      id: "genetics",
-      title: "Генетика и молекулярная биология",
-      topics: [
-        {
-          id: "gen_core",
-          title: "Матричные синтезы, деление и закономерности наследования",
-          summary: "Репликация, транскрипция, трансляция, митоз/мейоз, Мендель, Морган и изменчивость.",
-          keyPoints: [
-            "Синтез нуклеиновых кислот идёт в направлении 5' → 3'; генетический код триплетный, вырожденный, универсальный, неперекрывающийся.",
-            "Мейоз I (редукционный, кроссинговер) + мейоз II (эквационный); сцепление и кроссинговер (Морган)."
-          ],
-          traps: [
-            "Кроссинговер не меняет число хромосом, а меняет комбинации аллелей.",
-            "При неполном доминировании расщепление по фенотипу и генотипу в F2 совпадает (1:2:1)."
-          ],
-          svgSlot: "gen_svg"
-        }
-      ]
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Биология ЕГЭ — Офлайн-платформа теории</title>
+  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=Azs-PXycrNq0OnaLykplGiuIHXhuJ1_Z0D2raZXcHBwhM78NVFdBJPNr7SWePbJbesdJuPJySP2zJfTyJSxhFS6ONazb2XSNF1lnICD5VX0qGlyYrifgi08M3yCAuOEVubmB4GonepFmY6KsDJn8sTrEzbSZoyrYfnNi7f4ugD6xk3FSJi9ntUH-YIFeDIMwGRtKzyimgBvv0X-XGpPkhgJH7lElX1BHeG94_8MBDqw7P83iN_lfw0s2dhCn_LarNAyleKLwiQTKjfLyc-tOv4l-EwDL9FC-oMxfpwG0RN6uC5PCkxTnYM_uu4y0Cnb5" charset="UTF-8"></script><style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-alt: #fbfaf7;
+      --ink: #1b221e;
+      --muted: #56635c;
+      --accent: #1f6f54;
+      --accent-soft: #e6f2ed;
+      --trap-bg: #fff6ea;
+      --trap-border: #d98a2b;
+      --border: #dcd8ce;
+      --radius: 12px;
     }
-  ]
-};
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 244, 239, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+    }
+
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .progress-pill {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .layout {
+      max-width: 1080px;
+      margin: 24px auto;
+      padding: 0 24px 64px;
+    }
+
+    .nav-sections {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .nav-btn.is-active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .theory-section {
+      margin-bottom: 36px;
+    }
+
+    .theory-section > h2 {
+      margin: 0 0 14px;
+      font-size: 22px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 6px;
+    }
+
+    .alias-note {
+      margin: -6px 0 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .theory-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .theory-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+
+    .theory-card.is-done {
+      border-color: var(--accent);
+      box-shadow: inset 3px 0 0 var(--accent);
+    }
+
+    .theory-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .theory-head h3 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .js-toggle-done.is-done {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .theory-summary {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .theory-cols {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .theory-cols > div {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .theory-cols .theory-traps {
+      background: var(--trap-bg);
+      border-color: #f0cfa4;
+    }
+
+    .theory-cols h4 {
+      margin: 0 0 8px;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+    }
+
+    .theory-traps h4 {
+      color: #8c5312;
+    }
+
+    .theory-cols ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 14px;
+    }
+
+    .theory-cols li + li {
+      margin-top: 6px;
+    }
+
+    .theory-svg:empty {
+      display: none;
+    }
+
+    .theory-svg {
+      margin-top: 14px;
+      border-top: 1px dashed var(--border);
+      padding-top: 12px;
+    }
+
+    .report-modal {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .report-modal textarea {
+      width: 100%;
+      min-height: 160px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-alt);
+      color: var(--ink);
+    }
+
+    @media print {
+      .topbar,
+      .nav-sections,
+      .js-toggle-done,
+      .report-modal {
+        display: none !important;
+      }
+
+      body {
+        background: #fff;
+      }
+
+      .layout {
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+      }
+
+      .theory-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1>БиоХак · Теория ЕГЭ по биологии</h1>
+        <p>Офлайн-платформа (10–11 классы) · локальное сохранение прогресса</p>
+      </div>
+      <div class="controls">
+        <span class="progress-pill" id="bio-progress-pill">Изучено: 0 / 0</span>
+        <button type="button" id="bio-export-btn">Экспорт отчёта</button>
+        <button type="button" id="bio-print-btn">Печать / PDF</button>
+        <button type="button" id="bio-reset-btn">Сбросить прогресс</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <nav class="nav-sections" id="bio-section-nav" aria-label="Разделы биологии"></nav>
+    <div id="bio-theory-container"></div>
+    <section class="report-modal" id="bio-report-box" hidden>
+      <h3>Текстовый отчёт о прогрессе</h3>
+      <textarea id="bio-report-text" readonly></textarea>
+    </section>
+  </main>
+
+  <script>
+    const BIO_THEORY_PACK = {
+      version: "1.0",
+      storageKey: "bio_ege_platform_v1",
+      sections: [
+        {
+          id: "botany",
+          title: "Ботаника",
+          topics: [
+            {
+              id: "bot_tissues",
+              title: "Ткани растений",
+              summary: "Меристемы, покровные, проводящие, механические, основные и выделительные ткани.",
+              keyPoints: [
+                "Меристемы: верхушечные (рост в длину), боковые (камбий, феллоген), вставочные (основания междоузлий), раневые (каллюс).",
+                "Покровные: эпидерма/ризодерма (устьица), перидерма (пробка, феллоген, феллодерма), корка (ритидом).",
+                "Проводящие: ксилема (трахеиды, сосуды — мёртвые элементы) и флоэма (ситовидные трубки — живые безъядерные клетки при клетках-спутницах).",
+                "Механические: колленхима (живая, неравномерно утолщённые стенки) и склеренхима (волокна, склереиды)."
+              ],
+              traps: [
+                "Луб и древесина — комплексы тканей, а не одна клетка.",
+                "Пробка — часть перидермы, а корка (ритидом) — совокупность всех отмерших тканей поверх перидермы."
+              ],
+              svgSlot: "bot_tissues_svg"
+            },
+            {
+              id: "bot_organs_water",
+              title: "Корень, побег, лист и водный режим",
+              summary: "Зоны корня, метаморфозы побега и листа, восходящий и нисходящий транспорт.",
+              keyPoints: [
+                "Зоны корня: чехлик → деления → растяжения → всасывания → проведения (боковые корни закладываются эндогенно).",
+                "Водный режим: корневое давление + транспирация (сосущий ток, когезионно-адгезионная теория).",
+                "Флоэмный транспорт идёт от доноров к акцепторам по градиенту тургорного давления."
+              ],
+              traps: [
+                "Клубень картофеля — побег (глазки-почки, чечевички); корнеплод — главный корень + основание побега.",
+                "Гуттация — выделение капельно-жидкой воды через гидатоды, а не испарение через устьица."
+              ],
+              svgSlot: "bot_water_svg"
+            },
+            {
+              id: "bot_cycles_flower",
+              title: "Жизненные циклы, цветок, семя и плод",
+              summary: "Смена поколений (n ↔ 2n), двойное оплодотворение и классификация плодов.",
+              keyPoints: [
+                "У мхов доминирует гаметофит (n), у остальных высших растений — спорофит (2n).",
+                "Двойное оплодотворение у покрытосеменных: зигота (2n) + триплоидный эндосперм (3n); у голосеменных эндосперм гаплоидный (n).",
+                "Оплодотворение без воды (пыльцевая трубка) не отменяет опыление ветром, водой или животными."
+              ],
+              traps: [
+                "Боб (семена на створках) vs стручок (семена на ложной перегородке).",
+                "Зерновка (околоплодник сросся с кожурой) vs семянка (не сросся)."
+              ],
+              svgSlot: "bot_cycles_svg"
+            }
+          ]
+        },
+        {
+          id: "zoology_invert",
+          title: "Зоология беспозвоночных",
+          topics: [
+            {
+              id: "zoo_inv_overview",
+              title: "Типы беспозвоночных и усложнение систем",
+              summary: "Симметрия, зародышевые листки, полость тела и ключевые признаки типов.",
+              keyPoints: [
+                "Полость тела: паренхима (плоские) → первичная (круглые) → целом (кольчатые, моллюски, иглокожие) → миксоцель (членистоногие).",
+                "Выделение: протонефридии (пламенные клетки) vs метанефридии (нефростом) vs мальпигиевы сосуды."
+              ],
+              traps: [
+                "У цестод нет кишечника — всасывание идёт всей поверхностью тегумента.",
+                "У круглых червей нет кольцевых мышц; у головоногих моллюсков кровеносная система остаётся в рамках общего плана моллюсков (исключение с развитой капиллярной сетью, близкой к замкнутой — в ключах ЕГЭ уточняйте формулировку)."
+              ],
+              svgSlot: "zoo_invert_svg"
+            }
+          ]
+        },
+        {
+          id: "zoology_chord",
+          title: "Хордовые и позвоночные",
+          topics: [
+            {
+              id: "zoo_chord_classes",
+              title: "Сравнение классов позвоночных",
+              summary: "Покровы, дыхание, кровообращение, терморегуляция и амниотическое развитие.",
+              keyPoints: [
+                "Анамнии (рыбы, земноводные) vs амниоты (рептилии, птицы, млекопитающие).",
+                "Гомойотермия (птицы, млекопитающие): 4-камерное сердце, двойное дыхание у птиц, диафрагма и 3 слуховые косточки у млекопитающих."
+              ],
+              traps: [
+                "У крокодилов сохраняется возможность смешения крови через межаортальный проток.",
+                "Однопроходные — млекопитающие с яйцекладкой и клоакой, но выкармливают детёнышей молоком."
+              ],
+              svgSlot: "zoo_chord_svg"
+            }
+          ]
+        },
+        {
+          id: "anatomy",
+          title: "Анатомия и физиология человека",
+          topics: [
+            {
+              id: "anat_systems",
+              title: "Регуляция, транспорт, обмен и ВНД",
+              summary: "Нервная и эндокринная системы, кровь, кровообращение, дыхание, пищеварение и нефрон.",
+              keyPoints: [
+                "В малом круге лёгочные вены несут артериальную кровь, лёгочная артерия — венозную.",
+                "Нефрон: фильтрация в капсуле (первичная моча близка к плазме) → реабсорбция и секреция в канальцах."
+              ],
+              traps: [
+                "Желчь не содержит пищеварительных ферментов — она эмульгирует жиры.",
+                "Дыхательный центр в норме реагирует прежде всего на рост CO₂ и сдвиг pH."
+              ],
+              svgSlot: "anat_systems_svg"
+            }
+          ]
+        },
+        {
+          id: "evolution",
+          title: "Эволюция",
+          topics: [
+            {
+              id: "evo_micro_macro",
+              title: "СТЭ, отбор, макроэволюция и антропогенез",
+              summary: "Элементарная единица, формы отбора, пути и направления эволюции.",
+              keyPoints: [
+                "Элементарная единица эволюции — популяция; формы отбора: движущий, стабилизирующий, дизруптивный.",
+                "Направления (Северцов): ароморфоз, идиоадаптация, общая дегенерация."
+              ],
+              traps: [
+                "Гомологичные органы (общий план/происхождение) vs аналогичные (сходная функция).",
+                "Рудименты есть у всех особей вида, атавизмы проявляются у отдельных особей."
+              ],
+              svgSlot: "evo_svg"
+            }
+          ]
+        },
+        {
+          id: "ecology",
+          title: "Экология",
+          topics: [
+            {
+              id: "eco_systems",
+              title: "Факторы, биоценозы, пирамиды и сукцессии",
+              summary: "Законы минимума и толерантности, трофические уровни, правило 10% и смена сообществ.",
+              keyPoints: [
+                "Функциональные группы: продуценты, консументы, редуценты.",
+                "Правило экологической пирамиды (Линдемана): на следующий уровень переходит в среднем около 10% энергии."
+              ],
+              traps: [
+                "Экологическая ниша ≠ местообитание; не все грибы и бактерии — редуценты.",
+                "Пирамида биомассы может быть перевёрнутой, пирамида энергии всегда сужается к вершине."
+              ],
+              svgSlot: "eco_svg"
+            }
+          ]
+        },
+        {
+          id: "genetics",
+          title: "Генетика и молекулярная биология",
+          topics: [
+            {
+              id: "gen_core",
+              title: "Матричные синтезы, деление и закономерности наследования",
+              summary: "Репликация, транскрипция, трансляция, митоз/мейоз, Мендель, Морган и изменчивость.",
+              keyPoints: [
+                "Синтез нуклеиновых кислот идёт в направлении 5' → 3'; генетический код триплетный, вырожденный, универсальный, неперекрывающийся.",
+                "Мейоз I (редукционный, кроссинговер) + мейоз II (эквационный); сцепление и кроссинговер (Морган)."
+              ],
+              traps: [
+                "Кроссинговер не меняет число хромосом, а меняет комбинации аллелей.",
+                "При неполном доминировании расщепление по фенотипу и генотипу в F₂ совпадает (1:2:1)."
+              ],
+              svgSlot: "gen_svg"
+            }
+          ]
+        },
+        {
+          id: "general_biology",
+          title: "Общая биология",
+          aliasOf: ["genetics", "evolution", "ecology"],
+          topics: [
+            {
+              id: "gen_bio_cell_bio",
+              title: "Химия клетки, органоиды и энергетический обмен",
+              summary: "Связующий раздел для навигации по курсу: биополимеры, мембраны, гликолиз, цикл Кребса и фотосинтез.",
+              keyPoints: [
+                "Уровни организации жизни и свойства живого в единой рамке подготовки к ЕГЭ.",
+                "Энергетический обмен: подготовительный этап → гликолиз (цитоплазма, 2 АТФ) → кислородное дыхание (митохондрии)."
+              ],
+              traps: [
+                "Световая фаза фотосинтеза идёт на тилакоидах (гранах), темновая (цикл Кальвина) — в строме.",
+                "Брожение не даёт полного окисления глюкозы до CO₂ и H₂O."
+              ],
+              svgSlot: "gen_bio_cell_svg"
+            }
+          ]
+        }
+      ]
+    };
+
+    const BIO_STORAGE_KEY = BIO_THEORY_PACK.storageKey;
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function loadPlatformState() {
+      try {
+        const raw = localStorage.getItem(BIO_STORAGE_KEY);
+        if (!raw) return { completedTopics: [], mistakes: [] };
+        const parsed = JSON.parse(raw);
+        return {
+          ...parsed,
+          completedTopics: Array.isArray(parsed.completedTopics) ? parsed.completedTopics : [],
+          mistakes: Array.isArray(parsed.mistakes) ? parsed.mistakes : []
+        };
+      } catch {
+        return { completedTopics: [], mistakes: [] };
+      }
+    }
+
+    function savePlatformState(patch) {
+      const current = loadPlatformState();
+      const next = { ...current, ...patch };
+      localStorage.setItem(BIO_STORAGE_KEY, JSON.stringify(next));
+      return next;
+    }
+
+    function renderListItems(items) {
+      return items.map((item) => `<li>${escapeHtml(item)}</li>`).join("");
+    }
+
+    function getAllTopics(pack = BIO_THEORY_PACK) {
+      return pack.sections.flatMap((section) => section.topics);
+    }
+
+    function updateProgressPill(pack = BIO_THEORY_PACK) {
+      const pill = document.getElementById("bio-progress-pill");
+      if (!pill) return;
+      const allTopics = getAllTopics(pack);
+      const state = loadPlatformState();
+      const doneCount = allTopics.filter((t) => state.completedTopics.includes(t.id)).length;
+      pill.textContent = `Изучено: ${doneCount} / ${allTopics.length}`;
+    }
+
+    function renderSectionNav(container, pack = BIO_THEORY_PACK, activeSectionId = "all") {
+      if (!container) return;
+      const items = [
+        { id: "all", title: "Все разделы" },
+        ...pack.sections.map((s) => ({ id: s.id, title: s.title }))
+      ];
+      container.innerHTML = items
+        .map(
+          (item) =>
+            `<button type="button" class="nav-btn ${item.id === activeSectionId ? "is-active" : ""}" data-section-filter="${escapeHtml(item.id)}">${escapeHtml(item.title)}</button>`
+        )
+        .join("");
+
+      container.onclick = (e) => {
+        const btn = e.target.closest("[data-section-filter]");
+        if (!btn) return;
+        const filterId = btn.dataset.sectionFilter;
+        renderSectionNav(container, pack, filterId);
+        renderTheoryPack(document.getElementById("bio-theory-container"), pack, filterId);
+      };
+    }
+
+    function renderTheoryPack(container, pack = BIO_THEORY_PACK, sectionFilter = "all") {
+      if (!container) return;
+      const state = loadPlatformState();
+      const doneSet = new Set(state.completedTopics);
+
+      const sectionsToRender =
+        sectionFilter === "all"
+          ? pack.sections
+          : pack.sections.filter((s) => s.id === sectionFilter);
+
+      container.innerHTML = sectionsToRender
+        .map((section) => {
+          const aliasNote = Array.isArray(section.aliasOf) && section.aliasOf.length
+            ? `<p class="alias-note">Связанные блоки: ${escapeHtml(section.aliasOf.join(", "))}</p>`
+            : "";
+
+          const topicsHtml = section.topics
+            .map((topic) => {
+              const isDone = doneSet.has(topic.id);
+              return `
+                <article class="theory-card ${isDone ? "is-done" : ""}" data-topic-id="${escapeHtml(topic.id)}">
+                  <header class="theory-head">
+                    <h3>${escapeHtml(topic.title)}</h3>
+                    <button type="button" class="js-toggle-done ${isDone ? "is-done" : ""}" data-topic-id="${escapeHtml(topic.id)}">
+                      ${isDone ? "Изучено ✓" : "Отметить изученным"}
+                    </button>
+                  </header>
+                  <p class="theory-summary">${escapeHtml(topic.summary)}</p>
+                  <div class="theory-cols">
+                    <div>
+                      <h4>Опорные тезисы</h4>
+                      <ul>${renderListItems(topic.keyPoints)}</ul>
+                    </div>
+                    <div class="theory-traps">
+                      <h4>Ловушки ЕГЭ</h4>
+                      <ul>${renderListItems(topic.traps)}</ul>
+                    </div>
+                  </div>
+                  <div class="theory-svg" id="${escapeHtml(topic.svgSlot)}"></div>
+                </article>
+              `;
+            })
+            .join("");
+
+          return `
+            <section class="theory-section" data-section-id="${escapeHtml(section.id)}">
+              <h2>${escapeHtml(section.title)}</h2>
+              ${aliasNote}
+              <div class="theory-list">${topicsHtml}</div>
+            </section>
+          `;
+        })
+        .join("");
+
+      updateProgressPill(pack);
+
+      container.onclick = (e) => {
+        const btn = e.target.closest(".js-toggle-done");
+        if (!btn) return;
+        const topicId = btn.dataset.topicId;
+        const current = loadPlatformState();
+        const set = new Set(current.completedTopics);
+        if (set.has(topicId)) set.delete(topicId);
+        else set.add(topicId);
+        savePlatformState({ completedTopics: Array.from(set) });
+        renderTheoryPack(container, pack, sectionFilter);
+      };
+    }
+
+    function buildProgressReport(pack = BIO_THEORY_PACK) {
+      const state = loadPlatformState();
+      const doneSet = new Set(state.completedTopics);
+      const lines = [
+        `Отчёт по прогрессу (${new Date().toLocaleString("ru-RU")})`,
+        `Ключ хранилища: ${BIO_STORAGE_KEY}`,
+        ""
+      ];
+
+      for (const section of pack.sections) {
+        const total = section.topics.length;
+        const done = section.topics.filter((t) => doneSet.has(t.id)).length;
+        lines.push(`${section.title}: ${done}/${total}`);
+        for (const topic of section.topics) {
+          lines.push(`  [${doneSet.has(topic.id) ? "x" : " "}] ${topic.title}`);
+        }
+      }
+
+      return lines.join("\n");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const navEl = document.getElementById("bio-section-nav");
+      const containerEl = document.getElementById("bio-theory-container");
+      const exportBtn = document.getElementById("bio-export-btn");
+      const printBtn = document.getElementById("bio-print-btn");
+      const resetBtn = document.getElementById("bio-reset-btn");
+      const reportBox = document.getElementById("bio-report-box");
+      const reportText = document.getElementById("bio-report-text");
+
+      renderSectionNav(navEl, BIO_THEORY_PACK, "all");
+      renderTheoryPack(containerEl, BIO_THEORY_PACK, "all");
+
+      exportBtn?.addEventListener("click", () => {
+        if (!reportBox || !reportText) return;
+        reportText.value = buildProgressReport(BIO_THEORY_PACK);
+        reportBox.hidden = false;
+      });
+
+      printBtn?.addEventListener("click", () => {
+        window.print();
+      });
+
+      resetBtn?.addEventListener("click", () => {
+        savePlatformState({ completedTopics: [], mistakes: [] });
+        renderTheoryPack(containerEl, BIO_THEORY_PACK, "all");
+        if (reportBox && !reportBox.hidden && reportText) {
+          reportText.value = buildProgressReport(BIO_THEORY_PACK);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
