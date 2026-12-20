@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Подготовка к ЕГЭ по биологии — Каталог тренажёров</title>
+  <style>
+    /* Основные переменные для светлого минималистичного дизайна */
+    :root {
+      --bg-color: #f8faf8;
+      --surface-color: #ffffff;
+      --text-main: #1f2933;
+      --text-muted: #52606d;
+      --accent-color: #2e7d32;
+      --accent-hover: #1b5e20;
+      --accent-light: #e8f5e9;
+      --border-color: #e4e9e4;
+      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 8px 20px rgba(46, 125, 50, 0.12);
+      --radius: 12px;
+    }
+
+    /* Сброс отступов и базовые настройки */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Контейнер (подход Mobile-first) */
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem;
+    }
+
+    /* Шапка сайта */
+    header {
+      text-align: center;
+      padding: 2rem 1rem 1.5rem;
+    }
+
+    header h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    /* Основной контент */
+    main {
+      flex: 1;
+    }
+
+    /* Сетка карточек: на мобильных 1 колонка */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    /* Карточка раздела (является ссылкой) */
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--accent-color);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    /* Эффекты при наведении и фокусе с клавиатуры */
+    .card:hover,
+    .card:focus-visible {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent-color);
+      outline: none;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--accent-color);
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Декоративная стрелка справа от заголовка */
+    .card-title::after {
+      content: "→";
+      font-size: 1.1rem;
+      opacity: 0.5;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .card:hover .card-title::after,
+    .card:focus-visible .card-title::after {
+      transform: translateX(4px);
+      opacity: 1;
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Подвал сайта */
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-color);
+      margin-top: 2rem;
+    }
+
+    /* Адаптив для планшетов (2 колонки) */
+    @media (min-width: 600px) {
+      .container {
+        padding: 2rem 1.5rem;
+      }
+
+      header h1 {
+        font-size: 2.25rem;
+      }
+
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.25rem;
+      }
+    }
+
+    /* Адаптив для десктопов (3 колонки) */
+    @media (min-width: 900px) {
+      .grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+      }
+
+      /* Последняя 7-я карточка аккуратно растягивается на всю ширину ряда */
+      .card:last-child {
+        grid-column: 1 / -1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Шапка страницы -->
+  <header>
+    <div class="container">
+      <h1>Подготовка к ЕГЭ по биологии</h1>
+      <p>Каталог тренажёров для 10–11 классов</p>
+    </div>
+  </header>
+
+  <!-- Основной блок с сеткой из 7 карточек -->
+  <main class="container">
+    <nav class="grid" aria-label="Разделы биологии">
+
+      <a href="botany.html" class="card">
+        <span class="card-title">Ботаника</span>
+        <span class="card-desc">Строение, ткани и систематика растений</span>
+      </a>
+
+      <a href="zoology.html" class="card">
+        <span class="card-title">Зоология</span>
+        <span class="card-desc">Типы беспозвоночных и классы позвоночных</span>
+      </a>
+
+      <a href="anatomy.html" class="card">
+        <span class="card-title">Анатомия человека</span>
+        <span class="card-desc">Органы, системы и физиология организма</span>
+      </a>
+
+      <a href="genetics.html" class="card">
+        <span class="card-title">Генетика</span>
+        <span class="card-desc">Законы Менделя, задачи на скрещивание и мутации</span>
+      </a>
+
+      <a href="evolution.html" class="card">
+        <span class="card-title">Эволюция</span>
+        <span class="card-desc">Доказательства, факторы и пути эволюции</span>
+      </a>
+
+      <a href="ecology.html" class="card">
+        <span class="card-title">Экология</span>
+        <span class="card-desc">Экосистемы, цепи питания и биосфера</span>
+      </a>
+
+      <a href="general.html" class="card">
+        <span class="card-title">Общая биология</span>
+        <span class="card-desc">Цитология, метаболизм и молекулярные основы жизни</span>
+      </a>
+
+    </nav>
+  </main>
+
+  <!-- Подпись внизу -->
+  <footer>
+    <p>Учебный проект</p>
+  </footer>
+
+  <script>
+    // Лёгкий скрипт для проверки загрузки и возможного расширения логики офлайн
+    document.addEventListener('DOMContentLoaded', () => {
+      // Сохраняем в sessionStorage факт возврата на главную,
+      // чтобы при желании в будущем отображать последний открытый раздел
+      const cards = document.querySelectorAll('.card');
+      cards.forEach(card => {
+        card.addEventListener('click', () => {
+          try {
+            sessionStorage.setItem('lastSection', card.getAttribute('href'));
+          } catch (e) {
+            // Игнорируем ошибку, если хранилище ограничено настройками браузера
+          }
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
